@@ -121,6 +121,10 @@ class EmbeddingAndStaticTests(unittest.TestCase):
         self.assertNotRegex(HTML, r"\sstyle=\"")
         self.assertNotRegex(HTML, r"\son[a-z]+=\"")
 
+    def test_line_endings_are_lf(self) -> None:
+        # CRLF conversion would change the inline code bytes and break the CSP hashes.
+        self.assertNotIn(b"\r\n", (PROJECT / "index.html").read_bytes())
+
     def test_single_file_deliverable(self) -> None:
         self.assertLess(len(HTML.encode("utf-8")), 400_000)
         self.assertIn('<html lang="nl">', HTML)

@@ -93,4 +93,4 @@ It was not built because it adds files, cache-update logic, and a stale-version 
 
 ## Why no framework
 
-The whole app is about 1,000 lines including styles. A framework would add a build pipeline, dependency updates, and supply-chain exposure without improving a single-screen, single-user tool.
+The whole app is under 900 lines including styles. A framework would add a build pipeline, dependency updates, and supply-chain exposure without improving a single-screen, single-user tool.

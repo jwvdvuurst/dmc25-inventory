@@ -57,7 +57,7 @@ In Safari: **Share** → **Zet op beginscherm** → **Voeg toe**. Then use only 
 3. Run `python -I scripts/generate-catalogue.py <csv> --official-ids data/dmc-official-ids.json`. It regenerates `data/catalogue.json`, embeds it into `index.html`, and recomputes the Content Security Policy hashes.
 4. Run the tests (below). Existing inventories are kept: owned colours that disappear from the catalogue stay stored but are not counted.
 
-Run the generator after **any** change to the inline script or style as well, otherwise the CSP blocks the changed code.
+Run the generator after **any** change to the inline script or style as well, otherwise the CSP blocks the changed code. For the same reason `index.html` must be deployed byte for byte: `.gitattributes` stops Git from converting its line endings.
 
 ## Tests
 

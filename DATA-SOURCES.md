@@ -55,7 +55,7 @@ DMC did not publish per-shade names, colour values, a Dutch-language catalogue, 
 DMC publishes no Dutch colour names on the pages that could be read, so all Dutch names are translations made for this project:
 
 1. Each English name is split into a *base* ("Dusty Rose") and a trailing *shade modifier* ("Ultra Very Dark").
-2. Each of the 146 base phrases has a reviewed Dutch translation in `scripts/generate-catalogue.py` (for example "Dusty Rose" → "oudroze", "Navy Blue" → "marineblauw").
+2. Each of the 145 base phrases has a reviewed Dutch translation in `scripts/generate-catalogue.py` (for example "Dusty Rose" → "oudroze", "Navy Blue" → "marineblauw").
 3. Modifiers map to fixed Dutch prefixes: Light → licht, Dark → donker, Medium → midden, Very → zeer, Ultra Very → ultra, Ultra → extra.
 4. Simple colour words form natural Dutch compounds ("Red Dark" → "Donkerrood", "Blue Very Light" → "Zeer lichtblauw"); other bases stay separate ("Zeer donker oudroze").
 5. The build fails on any untranslated word or any duplicate Dutch or English name.
