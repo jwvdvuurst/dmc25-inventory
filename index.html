@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-shyuwIQ375YK2NbQfecOkD+s0W6L8I5+0rXyp6GaVC8='; style-src 'sha256-IQQGgQqTUUzsVHqFSInv8BMh8HJA8vGxot4t+MtMrEg='; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6Ay+bxujtBYfDPJOShL2OMMdYfq6HvLW2m2JEHBe+Co='; style-src 'sha256-IQQGgQqTUUzsVHqFSInv8BMh8HJA8vGxot4t+MtMrEg='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
@@ -282,6 +282,12 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             // DMC 01-09 are often written without the leading zero.
             const id = named || (/^[1-9]$/.test(trimmed) ? "0" + trimmed : trimmed);
             return Validation.ID.test(id) ? id : null;
+        },
+        /** An error whose Dutch message may be shown to the user as is. */
+        userError(message) { const error = new Error(message); error.userFacing = true; return error; },
+        /** Make untrusted text safe to echo in a message: no control or bidi characters, bounded length. */
+        clean(value, max) {
+            return String(value).replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, "").slice(0, max || 12);
         }
     };
 
@@ -313,7 +319,7 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
                 seen.add(id);
                 return Object.freeze({
                     id: id, nameEN: c.nameEN, nameNL: c.nameNL,
-                    hex: Validation.HEX.test(c.hex) ? c.hex : null,
+                    hex: typeof c.hex === "string" && Validation.HEX.test(c.hex) ? c.hex : null,
                     colourFamily: c.colourFamily,
                     search: Query.normalise(id + " " + c.nameNL + " " + c.nameEN)
                 });
@@ -331,15 +337,22 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
         MIGRATIONS: {
             // Version 0: hypothetical early format, a plain array of owned IDs.
             // Version 0 is hypothetical; this migration demonstrates and tests the mechanism.
-            0: function (record) { return { schemaVersion: 1, updatedAt: null, owned: Object.fromEntries(record.map(function (id) { return [id, true]; })) }; }
+            0: function (record) {
+                if (record.length > Validation.MAX_IDS || !record.every(function (id) { return typeof id === "string"; })) { return null; }
+                const owned = Object.create(null);
+                record.forEach(function (id) { owned[id] = true; });
+                return { schemaVersion: 1, updatedAt: null, owned: owned };
+            }
         },
         empty() { return { schemaVersion: Inventory.SCHEMA_VERSION, updatedAt: null, owned: new Set() }; },
 
         /**
-         * Validate and migrate an untrusted record. Returns { ok, inventory, error, newer, invalidIds }.
+         * Validate and migrate an untrusted record. Returns { ok, inventory, error, newer, dropped }.
          * Unknown-but-valid identifiers are preserved so that a catalogue update never loses them.
+         * Strict mode (imports) rejects the whole record on one bad entry; tolerant mode (stored data)
+         * keeps the valid entries and reports the dropped ones, so one bad entry never empties the inventory.
          */
-        parse(raw) {
+        parse(raw, tolerant) {
             let record = raw;
             if (Array.isArray(record)) { record = Inventory.MIGRATIONS[0](record); }
             if (!Validation.isPlainObject(record)) { return { ok: false, error: "Geen geldig inventarisbestand." }; }
@@ -355,19 +368,18 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             const keys = Object.keys(record.owned);
             if (keys.length > Validation.MAX_IDS) { return { ok: false, error: "Te veel kleurnummers in het bestand." }; }
             const owned = new Set();
-            const invalidIds = [];
+            const dropped = [];
             for (const key of keys) {
                 const value = record.owned[key];
                 const id = Validation.canonicalId(key);
-                if (typeof value !== "boolean") { return { ok: false, error: "Ongeldige waarde voor kleur " + key.slice(0, 12) + "." }; }
-                if (!id) { invalidIds.push(key.slice(0, 12)); continue; }
+                if (typeof value !== "boolean" || !id) { dropped.push(Validation.clean(key) || "?"); continue; }
                 if (value) { owned.add(id); }
             }
-            if (invalidIds.length) {
-                return { ok: false, error: "Ongeldige kleurnummers: " + invalidIds.slice(0, 5).join(", ") + (invalidIds.length > 5 ? " …" : "") };
+            if (dropped.length && !tolerant) {
+                return { ok: false, error: "Ongeldige kleurnummers of waarden: " + dropped.slice(0, 5).join(", ") + (dropped.length > 5 ? " …" : "") };
             }
             const updatedAt = typeof record.updatedAt === "string" && record.updatedAt.length < 40 ? record.updatedAt : null;
-            return { ok: true, inventory: { schemaVersion: Inventory.SCHEMA_VERSION, updatedAt: updatedAt, owned: owned } };
+            return { ok: true, dropped: dropped, inventory: { schemaVersion: Inventory.SCHEMA_VERSION, updatedAt: updatedAt, owned: owned } };
         },
 
         serialise(inventory) {
@@ -411,17 +423,20 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             return Storage.available;
         },
 
-        /** Returns { state: "empty" | "ok" | "corrupt" | "newer", inventory?, raw?, error? }. */
+        /** Returns { state: "empty" | "ok" | "corrupt" | "newer", inventory?, dropped?, raw?, error? }. */
         read() {
             if (!Storage.available) { return { state: "empty" }; }
             let raw;
-            try { raw = Storage.store.getItem(Storage.KEY); } catch (error) { return { state: "corrupt", raw: null, error: String(error) }; }
+            try { raw = Storage.store.getItem(Storage.KEY); } catch (error) { return { state: "corrupt", raw: null, error: "Lezen is mislukt." }; }
             if (raw === null) { return { state: "empty" }; }
             let parsed;
             try { parsed = JSON.parse(raw); } catch (error) { return { state: "corrupt", raw: raw, error: "Geen geldige JSON." }; }
-            const result = Inventory.parse(parsed);
-            if (result.ok) { return { state: "ok", inventory: result.inventory }; }
+            const result = Inventory.parse(parsed, true);
+            if (result.ok) { return { state: "ok", inventory: result.inventory, dropped: result.dropped, raw: raw }; }
             return { state: result.newer ? "newer" : "corrupt", raw: raw, error: result.error };
+        },
+        remove() {
+            try { Storage.store.removeItem(Storage.KEY); return Storage.store.getItem(Storage.KEY) === null; } catch (error) { return false; }
         },
 
         /** Copy damaged data aside before anything may overwrite the main key. */
@@ -555,37 +570,41 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             return "downloaded";
         },
         async readFile(file) {
-            if (!file) { throw new Error("Geen bestand gekozen."); }
-            if (file.size > Validation.MAX_IMPORT_BYTES) { throw new Error("Het bestand is te groot (maximaal 512 kB)."); }
+            if (!file) { throw Validation.userError("Geen bestand gekozen."); }
+            if (file.size > Validation.MAX_IMPORT_BYTES) { throw Validation.userError("Het bestand is te groot (maximaal 512 kB)."); }
             const text = typeof file.text === "function" ? await file.text() : await new Promise(function (resolve, reject) {
                 const reader = new FileReader();
                 reader.onload = function () { resolve(String(reader.result)); };
-                reader.onerror = function () { reject(new Error("Het bestand kon niet worden gelezen.")); };
+                reader.onerror = function () { reject(Validation.userError("Het bestand kon niet worden gelezen.")); };
                 reader.readAsText(file);
             });
-            if (text.length > Validation.MAX_IMPORT_BYTES) { throw new Error("Het bestand is te groot (maximaal 512 kB)."); }
+            if (text.length > Validation.MAX_IMPORT_BYTES) { throw Validation.userError("Het bestand is te groot (maximaal 512 kB)."); }
             return text;
         },
-        /** Validate untrusted import text and describe both import modes. */
-        analyse(text, current, catalogue) {
+        /** Validate untrusted import text. Returns { ok, error } or { ok, incoming, knownCount, unknown }. */
+        analyse(text, catalogue) {
             let data;
             try { data = JSON.parse(text); } catch (error) { return { ok: false, error: "Het bestand is geen geldige JSON." }; }
             if (Validation.isPlainObject(data) && data.app !== undefined && data.app !== "dmc25-inventory") {
                 return { ok: false, error: "Dit is geen back-up van deze app." };
             }
-            const parsed = Inventory.parse(data);
+            const parsed = Inventory.parse(data, false);
             if (!parsed.ok) { return { ok: false, error: parsed.error }; }
             const incoming = parsed.inventory.owned;
             const unknown = Array.from(incoming).filter(function (id) { return !catalogue.ids.has(id); }).sort(Query.compareIds);
-            const known = Array.from(incoming).filter(function (id) { return catalogue.ids.has(id); });
-            const added = known.filter(function (id) { return !current.has(id); });
-            const removed = Array.from(current).filter(function (id) { return !incoming.has(id); });
+            return { ok: true, incoming: incoming, knownCount: incoming.size - unknown.length, unknown: unknown };
+        },
+        /** Compare an import with the current inventory; always computed at the moment it is shown or applied. */
+        compare(incoming, current, catalogue) {
+            const known = function (id) { return catalogue.ids.has(id); };
             const merged = new Set(current);
             incoming.forEach(function (id) { merged.add(id); });
-            const countKnown = function (set) { let n = 0; set.forEach(function (id) { if (catalogue.ids.has(id)) { n += 1; } }); return n; };
-            return { ok: true, incoming: incoming, knownCount: known.length, unknown: unknown, added: added.length,
-                     removed: removed.filter(function (id) { return catalogue.ids.has(id); }).length,
-                     merged: merged, mergedCount: countKnown(merged), replaceCount: known.length };
+            return {
+                added: Array.from(incoming).filter(function (id) { return known(id) && !current.has(id); }).length,
+                removed: Array.from(current).filter(function (id) { return known(id) && !incoming.has(id); }).length,
+                mergedCount: Array.from(merged).filter(known).length,
+                replaceCount: Array.from(incoming).filter(known).length
+            };
         }
     };
 
@@ -594,26 +613,111 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
     // ---------------------------------------------------------------------
     const State = {
         catalogue: null,
-        inventory: Inventory.empty(),
+        inventory: Inventory.empty(), // what this window shows: stored base plus unsaved changes
+        base: new Set(),              // the last inventory read from or written to storage
+        pending: [],                  // changes not yet saved, replayed onto fresh stored data
         query: { text: "", owned: "all", family: "", sort: "num-asc" },
-        writable: true,      // false while stored data must not be overwritten
+        writable: true,               // false while stored data must not be overwritten
+        lock: null,                   // why writing is off: null | "newer" | "damaged"
+        lockedRaw: null,              // the protected stored text, for download or setting aside
         saveFailed: false,
         pendingImport: null
     };
 
-    function commit(changeDescription) {
-        State.inventory.updatedAt = new Date().toISOString();
-        if (!Storage.available || !State.writable) {
-            View.storageStatus();
-            View.stats();
+    /**
+     * Changes are operations, not snapshots. Each save re-reads storage and replays the
+     * unsaved operations on top, so another tab's changes are never overwritten wholesale.
+     */
+    function applyOperation(owned, op) {
+        if (op.type === "set") { if (op.value) { owned.add(op.id); } else { owned.delete(op.id); } }
+        else if (op.type === "merge") { op.ids.forEach(function (id) { owned.add(id); }); }
+        else if (op.type === "replace") { owned.clear(); op.ids.forEach(function (id) { owned.add(id); }); }
+        else if (op.type === "clear") { owned.clear(); }
+    }
+
+    function recompute() {
+        const owned = new Set(State.base);
+        State.pending.forEach(function (op) { applyOperation(owned, op); });
+        State.inventory = { schemaVersion: Inventory.SCHEMA_VERSION, updatedAt: State.inventory.updatedAt, owned: owned };
+    }
+
+    function lockStorage(reason, raw, message) {
+        State.writable = false;
+        State.lock = reason;
+        State.lockedRaw = raw;
+        const actions = [{ label: "Download de opgeslagen gegevens", run: function () {
+            Transfer.download(State.lockedRaw || "", "dmc25-opgeslagen-gegevens.txt", "text/plain");
+        } }];
+        if (reason === "newer") { actions.push({ label: "Zet deze gegevens apart en ga hier verder", run: setAsideAndContinue }); }
+        View.banner("stored", message, true, actions);
+    }
+
+    /**
+     * Bring State.base in line with storage. Never overwrites data it cannot read:
+     * newer data locks writing, damaged data is first copied aside (or writing is locked).
+     * Returns true when it is safe to write.
+     */
+    function syncFromStorage() {
+        if (!Storage.available) { return false; }
+        const result = Storage.read();
+        if (result.state === "ok" || result.state === "empty") {
+            if (State.lock) { State.writable = true; State.lock = null; State.lockedRaw = null; View.banner("stored", null); }
+            State.base = result.state === "ok" ? result.inventory.owned : new Set();
+            if (result.state === "ok") { State.inventory.updatedAt = result.inventory.updatedAt; }
+            if (result.dropped && result.dropped.length) {
+                if (Storage.quarantine(result.raw)) {
+                    View.banner("stored", NUMBER.format(result.dropped.length) + " ongeldige regel(s) in de opgeslagen inventaris (" +
+                        result.dropped.slice(0, 5).join(", ") + ") zijn overgeslagen. De rest is behouden en er is een kopie van het origineel bewaard.", true);
+                } else {
+                    lockStorage("damaged", result.raw, "De opgeslagen inventaris bevat ongeldige regels en kon niet veilig worden gekopieerd. Opslaan is uitgeschakeld. Download de gegevens en herstel met een back-up.");
+                    return false;
+                }
+            }
+            return true;
+        }
+        if (result.state === "newer") {
+            lockStorage("newer", result.raw, result.error + " Deze pagina slaat niets op om die gegevens te beschermen. Gebruik die nieuwere versie, of zet de gegevens apart om hier verder te gaan.");
             return false;
         }
-        const ok = Storage.write(State.inventory);
-        State.saveFailed = !ok;
-        if (ok) { Storage.requestPersistence(); }
+        // Corrupt: keep a copy before anything may replace it, then continue from the last good inventory.
+        if (Storage.quarantine(result.raw)) {
+            View.banner("stored", "De opgeslagen inventaris was beschadigd (" + result.error + "). Er is een kopie bewaard; je gaat verder met de laatst bekende inventaris" +
+                (State.base.size ? "" : " (leeg)") + ". Herstel zo nodig met een back-up.", true);
+            return true;
+        }
+        lockStorage("damaged", result.raw, "De opgeslagen inventaris is beschadigd (" + result.error + ") en kon niet veilig worden gekopieerd. Opslaan is uitgeschakeld. Download de gegevens en herstel met een back-up.");
+        return false;
+    }
+
+    /** Record a change and save it with read-modify-write. Returns true when it is really stored. */
+    function commit(op) {
+        if (op) { State.pending.push(op); }
+        let ok = false;
+        if (Storage.available && syncFromStorage()) {
+            const next = { schemaVersion: Inventory.SCHEMA_VERSION, updatedAt: new Date().toISOString(), owned: new Set(State.base) };
+            State.pending.forEach(function (p) { applyOperation(next.owned, p); });
+            ok = Storage.write(next);
+            if (ok) { State.base = next.owned; State.pending = []; State.inventory.updatedAt = next.updatedAt; Storage.requestPersistence(); }
+            State.saveFailed = !ok;
+        }
+        recompute();
         View.stats();
-        View.storageStatus(changeDescription);
+        View.storageStatus(Boolean(op));
+        recoveryPanel();
         return ok;
+    }
+
+    function setAsideAndContinue() {
+        if (!window.confirm("De gegevens van de nieuwere versie worden als kopie bewaard (te downloaden onder Beheer) en deze pagina gaat verder met een eigen inventaris. Doorgaan?")) { return; }
+        const raw = State.lockedRaw;
+        if (!Storage.quarantine(raw) || !Storage.remove()) {
+            View.banner("stored", "Apart zetten is niet gelukt. Er is niets gewijzigd. Download de gegevens en probeer het later opnieuw.", true);
+            return;
+        }
+        State.base = new Set();
+        const saved = commit(null);
+        View.list();
+        View.banner("stored", saved ? "De nieuwere gegevens zijn apart gezet. Je kunt hier weer opslaan." : "De gegevens zijn apart gezet, maar opslaan is niet gelukt.", !saved);
     }
 
     // ---------------------------------------------------------------------
@@ -669,6 +773,10 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             View.current = shown;
         },
         current: [],
+        /** Sync the checkboxes with the inventory without reordering the list. */
+        boxes() {
+            rows.forEach(function (row, id) { row.box.checked = State.inventory.owned.has(id); });
+        },
         stats() {
             const s = Inventory.stats(State.inventory, State.catalogue);
             $("stat-owned").textContent = NUMBER.format(s.owned) + " van " + NUMBER.format(s.total);
@@ -704,7 +812,7 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             View.banner("save", State.saveFailed || !Storage.available ? text : null, State.saveFailed);
         },
         /** Show or remove a banner. Text is always inserted with textContent. */
-        banner(key, message, isError, action) {
+        banner(key, message, isError, actions) {
             const existing = document.querySelector('[data-banner="' + key + '"]');
             if (existing) { existing.remove(); }
             if (!message) { return; }
@@ -712,12 +820,12 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             box.dataset.banner = key;
             box.setAttribute("role", isError ? "alert" : "status");
             box.append(el("p", null, message));
-            if (action) {
+            (actions || []).forEach(function (action) {
                 const button = el("button", null, action.label);
                 button.type = "button";
                 button.addEventListener("click", action.run);
                 box.append(button);
-            }
+            });
             $("banners").append(box);
         }
     };
@@ -728,10 +836,9 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
     function onToggle(event) {
         const box = event.target;
         if (!(box instanceof HTMLInputElement) || box.type !== "checkbox" || !box.dataset.id) { return; }
-        const id = box.dataset.id;
-        if (box.checked) { State.inventory.owned.add(id); } else { State.inventory.owned.delete(id); }
-        commit(true);
-        // Keep the row in place until the next query change so a mis-tap is easy to undo.
+        commit({ type: "set", id: box.dataset.id, value: box.checked });
+        // Re-sync only the boxes, not the order: a row stays in place until the next query change so a mis-tap is easy to undo.
+        View.boxes();
     }
 
     function shoppingListText() {
@@ -756,6 +863,10 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
     }
 
     async function exportInventory(forceDownload) {
+        if (State.lock && !window.confirm("Let op: de opgeslagen gegevens worden nu beschermd en zitten níet in deze back-up. " +
+                "Deze back-up bevat alleen wat in dit venster staat. Gebruik ‘Download de opgeslagen gegevens’ bovenaan voor die gegevens. Toch exporteren?")) {
+            return;
+        }
         const text = Transfer.exportText(State.inventory, State.catalogue);
         const name = Transfer.filename(new Date());
         try {
@@ -777,9 +888,10 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
         if (!file) { return; }
         let analysis;
         try {
-            analysis = Transfer.analyse(await Transfer.readFile(file), State.inventory.owned, State.catalogue);
+            analysis = Transfer.analyse(await Transfer.readFile(file), State.catalogue);
         } catch (error) {
-            analysis = { ok: false, error: error.message };
+            // Our own errors are Dutch; engine errors (for example RangeError) are not shown verbatim.
+            analysis = { ok: false, error: error && error.userFacing ? error.message : "Het bestand kon niet worden verwerkt." };
         }
         if (!analysis.ok) {
             View.banner("import", "Importeren niet mogelijk: " + analysis.error + " Je huidige inventaris is niet gewijzigd.", true);
@@ -787,34 +899,44 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
             return;
         }
         State.pendingImport = analysis;
+        importSummary();
+        $("import-review").hidden = false;
+        $("import-merge").focus();
+    }
+
+    /** (Re)draw the import summary against the inventory as it is now. */
+    function importSummary() {
+        const analysis = State.pendingImport;
+        if (!analysis) { return; }
+        const diff = Transfer.compare(analysis.incoming, State.inventory.owned, State.catalogue);
         $("import-summary-title").textContent = "Het bestand bevat " + NUMBER.format(analysis.knownCount) + " kleur(en) in bezit.";
         const items = [
-            NUMBER.format(analysis.added) + " kleur(en) zijn nieuw ten opzichte van je huidige inventaris.",
-            "Samenvoegen: je houdt al je huidige kleuren; daarna " + NUMBER.format(analysis.mergedCount) + " kleur(en) in bezit.",
-            "Vervangen: je huidige inventaris wordt vervangen; " + NUMBER.format(analysis.removed) + " kleur(en) vervallen, daarna " + NUMBER.format(analysis.replaceCount) + " in bezit."
+            NUMBER.format(diff.added) + " kleur(en) zijn nieuw ten opzichte van je huidige inventaris.",
+            "Samenvoegen: je houdt al je huidige kleuren; daarna " + NUMBER.format(diff.mergedCount) + " kleur(en) in bezit.",
+            "Vervangen: je huidige inventaris wordt vervangen; " + NUMBER.format(diff.removed) + " kleur(en) vervallen, daarna " + NUMBER.format(diff.replaceCount) + " in bezit."
         ];
         if (analysis.unknown.length) {
             items.push(NUMBER.format(analysis.unknown.length) + " kleurnummer(s) staan niet in de catalogus (" +
                 analysis.unknown.slice(0, 8).join(", ") + (analysis.unknown.length > 8 ? " …" : "") + "). Ze worden bewaard maar niet geteld.");
         }
         $("import-summary").replaceChildren.apply($("import-summary"), items.map(function (t) { return el("li", null, t); }));
-        $("import-review").hidden = false;
-        $("import-merge").focus();
     }
 
     function applyImport(mode) {
         const analysis = State.pendingImport;
         if (!analysis) { return; }
+        // Re-read first so the numbers in the question match what will actually happen.
+        if (Storage.available && State.writable) { syncFromStorage(); recompute(); importSummary(); }
+        const diff = Transfer.compare(analysis.incoming, State.inventory.owned, State.catalogue);
         if (mode === "replace" && !window.confirm("Vervangen maakt je inventaris gelijk aan de back-up" +
-            (analysis.removed > 0 ? " en verwijdert " + analysis.removed + " kleur(en) uit je huidige inventaris" : "") +
+            (diff.removed > 0 ? " en verwijdert " + diff.removed + " kleur(en) uit je huidige inventaris" : "") +
             ". Weet je het zeker? Tip: exporteer eerst een back-up.")) {
             return;
         }
-        if (mode === "merge" && !window.confirm("Samenvoegen voegt " + analysis.added + " kleur(en) toe aan je inventaris. Doorgaan?")) {
+        if (mode === "merge" && !window.confirm("Samenvoegen voegt " + diff.added + " kleur(en) toe aan je inventaris. Doorgaan?")) {
             return;
         }
-        State.inventory.owned = new Set(mode === "replace" ? analysis.incoming : analysis.merged);
-        const saved = commit(true);
+        const saved = commit({ type: mode === "replace" ? "replace" : "merge", ids: Array.from(analysis.incoming) });
         View.list();
         View.banner("import", (mode === "replace" ? "Inventaris vervangen." : "Inventaris samengevoegd.") +
             (saved ? "" : " Let op: opslaan is niet gelukt."), !saved);
@@ -822,36 +944,20 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
     }
 
     function resetInventory() {
-        const count = State.inventory.owned.size;
+        if (Storage.available && State.writable) { syncFromStorage(); recompute(); }
+        const count = Inventory.stats(State.inventory, State.catalogue).owned;
         if (!window.confirm("Weet je zeker dat je je hele inventaris (" + count + " kleur(en)) wilt wissen? Dit kan niet ongedaan worden gemaakt. Maak eerst een back-up met ‘Inventaris exporteren’.")) {
             return;
         }
-        State.inventory.owned = new Set();
-        const saved = commit(true);
+        const saved = commit({ type: "clear" });
         View.list();
         View.banner("reset", saved ? "Inventaris gewist." : "Inventaris gewist in dit venster, maar opslaan is niet gelukt.", !saved);
     }
 
     function loadStoredInventory() {
         Storage.init();
-        const result = Storage.read();
-        if (result.state === "ok") { State.inventory = result.inventory; return; }
-        if (result.state === "empty") { return; }
-        // Corrupt or newer data: never overwrite it silently.
-        const downloadRaw = { label: "Download de opgeslagen gegevens", run: function () {
-            Transfer.download(result.raw || "", "dmc25-opgeslagen-gegevens.txt", "text/plain");
-        } };
-        if (result.state === "newer") {
-            State.writable = false;
-            View.banner("stored", result.error + " Gebruik die nieuwere versie, of exporteer vanuit die versie. Deze pagina slaat niets op om die gegevens te beschermen.", true, downloadRaw);
-            return;
-        }
-        if (Storage.quarantine(result.raw)) {
-            View.banner("stored", "De opgeslagen inventaris was beschadigd (" + result.error + "). Er is een kopie bewaard en je begint met een lege inventaris. Herstel zo nodig met een back-up.", true, downloadRaw);
-        } else {
-            State.writable = false;
-            View.banner("stored", "De opgeslagen inventaris is beschadigd (" + result.error + ") en kon niet veilig worden gekopieerd. Opslaan is uitgeschakeld. Download de gegevens en herstel met een back-up.", true, downloadRaw);
-        }
+        syncFromStorage();
+        recompute();
     }
 
     function recoveryPanel() {
@@ -875,10 +981,20 @@ textarea { width: 100%; min-height: 160px; font: inherit; font-size: 16px; borde
         recoveryPanel();
     }
 
+    /** Another tab changed storage: adopt its data, keep this tab's unsaved changes, never overwrite. */
     function onStorageEvent(event) {
-        if (event.key !== Storage.KEY || !State.writable) { return; }
-        const result = Storage.read();
-        if (result.state === "ok") { State.inventory = result.inventory; View.stats(); View.list(); }
+        if (!Storage.available) { return; }
+        if (event.key !== null && event.key !== Storage.KEY) {
+            if (event.key.indexOf(Storage.QUARANTINE_PREFIX) === 0) { recoveryPanel(); }
+            return;
+        }
+        syncFromStorage();
+        recompute();
+        View.stats();
+        View.boxes();
+        View.storageStatus(false);
+        recoveryPanel();
+        importSummary();
     }
 
     function start() {

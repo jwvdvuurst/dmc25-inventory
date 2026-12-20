@@ -254,7 +254,10 @@ for (const engine of [chromium, webkit]) {
                 ["not json", /geen geldige JSON/],
                 [JSON.stringify({ schemaVersion: 99, owned: {} }), /nieuwere versie/],
                 [JSON.stringify({ owned: { "310": true } }), /schemaversie/],
-                [JSON.stringify({ schemaVersion: 1, owned: { "310": "yes" } }), /Ongeldige waarde/],
+                [JSON.stringify({ schemaVersion: 1, owned: { "310": "yes" } }), /Ongeldige kleurnummers of waarden: 310/],
+                [JSON.stringify([310, ["321"], { a: 1 }, null]), /Geen geldig inventarisbestand/],
+                ["[".repeat(20000) + "]".repeat(20000), /geen geldige JSON|kon niet worden verwerkt|Geen geldig/],
+                [JSON.stringify({ schemaVersion: 1, owned: { "\u202Eabc": true } }), /Ongeldige kleurnummers of waarden: abc/],
                 [JSON.stringify({ schemaVersion: 1, owned: { "<img src=x onerror=alert(1)>": true } }), /Ongeldige kleurnummers/],
                 [JSON.stringify({ schemaVersion: 1, owned: [1, 2] }), /owned/],
                 [JSON.stringify({ app: "other", schemaVersion: 1, owned: {} }), /geen back-up van deze app/],
@@ -263,7 +266,9 @@ for (const engine of [chromium, webkit]) {
             for (const [content, message] of cases) {
                 await importFile(page, "bad.json", content);
                 await page.waitForSelector('[data-banner="import"]');
-                assert.match(await page.textContent('[data-banner="import"]'), message);
+                const text = await page.textContent('[data-banner="import"]');
+                assert.match(text, message);
+                assert.doesNotMatch(text, /[\u202A-\u202E\u2066-\u2069]|Maximum call stack|RangeError/, "no engine text or bidi controls echoed");
                 assert.equal(await page.isHidden("#import-review"), true);
             }
             assert.equal(JSON.stringify(await stored(page)), before);
@@ -360,6 +365,119 @@ for (const engine of [chromium, webkit]) {
             assert.match(await page.textContent('[data-banner="stored"]'), /nieuwere versie/);
             await rowFor(page, "01").check();
             assert.equal((await stored(page)).schemaVersion, 2, "newer data untouched");
+            await context.close();
+        });
+
+        test("A1: newer or damaged data written elsewhere is never overwritten by a save", async () => {
+            const { context, page } = await open(browser);
+            await rowFor(page, "01").check();
+            // Written by this page itself, so no storage event: the next save must still notice it.
+            await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 2, owned: { "999": true } })), KEY);
+            await rowFor(page, "310").check();
+            assert.equal((await stored(page)).schemaVersion, 2, "newer data untouched");
+            assert.match(await page.textContent('[data-banner="stored"]'), /nieuwere versie/);
+            await context.close();
+
+            const second = await open(browser);
+            await rowFor(second.page, "01").check();
+            await second.page.evaluate((k) => localStorage.setItem(k, "{damaged"), KEY);
+            await rowFor(second.page, "310").check();
+            const copies = await second.page.evaluate((k) => Object.keys(localStorage).filter((x) => x.startsWith(k + ".beschadigd.")).map((x) => localStorage.getItem(x)), KEY);
+            assert.deepEqual(copies, ["{damaged"], "damaged data copied aside before the save");
+            assert.deepEqual(Object.keys((await stored(second.page)).owned).sort(), ["01", "310"], "continues from the last good inventory");
+            await second.context.close();
+        });
+
+        test("A1: a newer version in another tab stops this tab from saving", async () => {
+            const { context, page } = await open(browser);
+            const other = await context.newPage();
+            await other.goto(baseUrl);
+            await other.waitForSelector("#list li");
+            await other.evaluate((k) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 2, owned: { "999": true } })), KEY);
+            await page.waitForSelector('[data-banner="stored"]');
+            await rowFor(page, "310").check();
+            assert.equal((await stored(page)).schemaVersion, 2);
+            await context.close();
+        });
+
+        test("A2: an import is applied to the inventory as it is at that moment", async () => {
+            const { context, page } = await open(browser);
+            await rowFor(page, "01").check();
+            await importFile(page, "backup.json", JSON.stringify({ schemaVersion: 1, owned: { "310": true } }));
+            await page.waitForSelector("#import-review:not([hidden])");
+            // Changes after the file was chosen: one here, one in another tab.
+            await rowFor(page, "02").check();
+            const other = await context.newPage();
+            await other.goto(baseUrl);
+            await other.waitForSelector("#list li");
+            await rowFor(other, "03").check();
+            await page.waitForFunction(() => document.querySelector('#list input[data-id="03"]').checked);
+            page.once("dialog", (d) => { assert.match(d.message(), /voegt 1 kleur/); d.accept(); });
+            await page.click("#import-merge");
+            assert.deepEqual(Object.keys((await stored(page)).owned).sort(), ["01", "02", "03", "310"]);
+            await context.close();
+        });
+
+        test("A2: the replace question counts what will really be removed", async () => {
+            const { context, page } = await open(browser);
+            await rowFor(page, "01").check();
+            await importFile(page, "backup.json", JSON.stringify({ schemaVersion: 1, owned: { "310": true } }));
+            await page.waitForSelector("#import-review:not([hidden])");
+            await rowFor(page, "02").check();
+            page.once("dialog", (d) => { assert.match(d.message(), /verwijdert 2 kleur/); d.accept(); });
+            await page.click("#import-replace");
+            assert.deepEqual((await stored(page)).owned, { "310": true });
+            await context.close();
+        });
+
+        test("A3/A4: changes from two tabs are combined and unsaved changes survive", async () => {
+            const { context, page } = await open(browser);
+            const other = await context.newPage();
+            await other.goto(baseUrl);
+            await other.waitForSelector("#list li");
+            // A change this page never hears about (written by itself, no storage event).
+            await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 1, updatedAt: null, owned: { "05": true } })), KEY);
+            await rowFor(page, "310").check();
+            assert.deepEqual(Object.keys((await stored(page)).owned).sort(), ["05", "310"], "no whole-record overwrite");
+
+            // Saving fails in this page only; a change in the other tab must not wipe the unsaved tick.
+            await page.evaluate(() => { window.__setItem = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException("full", "QuotaExceededError"); }; });
+            await rowFor(page, "02").check();
+            assert.match(await page.textContent("#storage-status"), /Opslaan is mislukt/);
+            await rowFor(other, "03").check();
+            await page.waitForFunction(() => document.querySelector('#list input[data-id="03"]').checked);
+            assert.equal(await rowFor(page, "02").isChecked(), true, "unsaved change kept");
+            await page.evaluate(() => { Storage.prototype.setItem = window.__setItem; });
+            await rowFor(page, "04").check();
+            assert.deepEqual(Object.keys((await stored(page)).owned).sort(), ["02", "03", "04", "05", "310"]);
+            await context.close();
+        });
+
+        test("A5: one invalid stored entry does not empty the inventory", async () => {
+            const init = { script: (k) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, JSON.stringify({ schemaVersion: 1, updatedAt: null, owned: { "310": true, "01": "yes", "bad!": true } })); sessionStorage.setItem("seeded", "1"); } }, arg: KEY };
+            const { context, page } = await open(browser, { init });
+            assert.equal((await stats(page)).owned, `1 van ${TOTAL}`);
+            assert.match(await page.textContent('[data-banner="stored"]'), /2 ongeldige regel/);
+            await rowFor(page, "02").check();
+            assert.deepEqual(Object.keys((await stored(page)).owned).sort(), ["02", "310"]);
+            const copies = await page.evaluate((k) => Object.keys(localStorage).filter((x) => x.startsWith(k + ".beschadigd.")).length, KEY);
+            assert.equal(copies, 1);
+            await context.close();
+        });
+
+        test("A6: newer data can be set aside; export warns while it is protected", async () => {
+            const init = { script: (k) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, JSON.stringify({ schemaVersion: 2, owned: { "310": true } })); sessionStorage.setItem("seeded", "1"); } }, arg: KEY };
+            const { context, page } = await open(browser, { init });
+            page.once("dialog", (d) => { assert.match(d.message(), /níet in deze back-up/); d.dismiss(); });
+            await page.click("#export");
+            assert.equal(await page.locator('[data-banner="export"]').count(), 0, "no backup made after cancelling");
+            page.once("dialog", (d) => d.accept());
+            await page.click('[data-banner="stored"] button:has-text("Zet deze gegevens apart")');
+            await page.waitForFunction(() => window.DMC25.state().writable);
+            await rowFor(page, "01").check();
+            assert.deepEqual(await stored(page).then((r) => [r.schemaVersion, r.owned]), [1, { "01": true }]);
+            const copies = await page.evaluate((k) => Object.keys(localStorage).filter((x) => x.startsWith(k + ".beschadigd.")).map((x) => JSON.parse(localStorage.getItem(x)).schemaVersion), KEY);
+            assert.deepEqual(copies, [2], "newer data kept as a copy");
             await context.close();
         });
 

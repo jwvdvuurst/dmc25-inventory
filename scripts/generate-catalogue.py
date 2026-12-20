@@ -354,7 +354,7 @@ def embed(catalogue: dict) -> None:
         "default-src 'none'; "
         f"script-src {csp_hash(scripts[0])}; "
         f"style-src {csp_hash(styles[0])}; "
-        "img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none'"
+        "img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'"
     )
     html, count = re.subn(
         r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*(">)',

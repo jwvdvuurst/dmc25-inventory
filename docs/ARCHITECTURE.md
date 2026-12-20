@@ -47,11 +47,13 @@ Only owned colours are stored; the catalogue is never duplicated.
 
 ## Persistence strategy
 
-- Every change is written immediately and read back; the app says "Opgeslagen" only when the read-back matches.
+- Changes are stored as operations (tick, untick, merge, replace, clear), not as snapshots. Every save re-reads the stored inventory, replays the unsaved operations on top of it, writes, and reads back; the app says "Opgeslagen" only when the read-back matches. A failed save keeps its operations, which are retried with the next change.
+- Several tabs or the Safari page and the home-screen app (when they share storage) therefore combine their changes instead of overwriting each other's. A `storage` event from another tab updates this tab without discarding its unsaved changes. Two saves within the same instant in two processes can still race; the browser offers no locking for `localStorage`.
 - If storage is blocked (for example Private Browsing) the app works in memory and shows a permanent warning.
 - Damaged stored data is first copied to `dmc25.inventory.v1.beschadigd.<timestamp>` (once per distinct value) and stays downloadable from *Beheer → Bewaarde beschadigde gegevens* until the user deletes it after confirmation. If that copy fails, saving is disabled rather than overwriting it.
 - Safari Private tabs allow storage but discard it when the tab closes, without any signal to the page. The app cannot detect this; the guides warn against it.
-- Data from a newer schema version is never overwritten; the app runs read-only.
+- Damaged entries inside an otherwise valid record (an invalid identifier or value) are skipped; the valid entries are kept and the original record is copied aside first.
+- Data from a newer schema version is never overwritten; whether it is found at start-up, at a save, or from another tab, the app stops saving and says so. The user can download it, or set it aside (copied to the recovery area) and continue. While data is protected, export first warns that the backup holds only what this window shows.
 - `schemaVersion` plus a migration table (`Inventory.MIGRATIONS`) supports future formats. The table contains one migration from a hypothetical version 0 (a plain array of IDs) that exercises the mechanism in tests.
 - Owned identifiers that are not in the current catalogue are kept and saved again, so a catalogue update never loses data; they are not counted in the statistics.
 - `navigator.storage.persist()` is requested where available (advisory).
@@ -59,8 +61,8 @@ Only owned colours are stored; the catalogue is never duplicated.
 
 ## Import and export
 
-- **Export** builds the inventory JSON plus `app`, `exportedAt`, and `catalogueVersion`. It uses the Web Share API with a file where `navigator.canShare` allows it (iOS: "Bewaar in Bestanden") and otherwise a `blob:` download. A separate "Download als bestand" always offers the download.
-- **Import** reads at most 512 kB, parses JSON, requires a supported `schemaVersion`, boolean values, valid identifiers, at most 5000 entries, and rejects files from other apps. It shows a summary and offers *Samenvoegen* (union) or *Vervangen*; both require confirmation. Invalid files change nothing.
+- **Export** builds the inventory JSON plus `app`, `exportedAt`, and `catalogueVersion`. It uses the Web Share API with a file where `navigator.canShare` allows it (iOS: "Bewaar in Bestanden") and otherwise a download through a temporary object URL (navigation, not an image, so the CSP `img-src` needs no `blob:`). A separate "Download als bestand" always offers the download.
+- **Import** reads at most 512 kB, parses JSON, requires a supported `schemaVersion`, boolean values, valid identifiers, at most 5000 entries, and rejects files from other apps. It shows a summary and offers *Samenvoegen* (union) or *Vervangen*; both require confirmation. The numbers in the summary and in the confirmation are computed against the inventory at that moment, and the import is applied as an operation, so changes made after choosing the file are kept. Invalid files change nothing; messages never echo engine errors or control and bidirectional characters from the file.
 
 ## Security model
 
@@ -72,7 +74,7 @@ Assets: the personal inventory (low sensitivity, but personal), and the integrit
 | Injected script via catalogue or swatch colour | Catalogue is non-executable JSON, `<` escaped; hex validated before use via CSSOM | Low |
 | Remote code or data exfiltration | CSP `default-src 'none'`, `connect-src 'none'`, hash-pinned inline script and style, no remote resources | CSP in a `<meta>` element cannot set `frame-ancestors`; a host could still frame the page (no sensitive actions to clickjack) |
 | Compromised hosting account | Out of scope of the file; protect the account with 2FA | A modified `index.html` on the host would run with the user's data |
-| Data loss | Read-back verification, quarantine, read-only mode, export reminders | Browser or OS may still delete data; mitigated only by backups |
+| Data loss | Operation replay with read-back verification, per-entry tolerance, quarantine, save lock for newer data, export reminders | Browser or OS may still delete data; mitigated only by backups |
 | Tracking | No analytics, no external requests, `no-referrer` | None identified |
 | Other pages on the same origin | Host the app on an origin with only trusted pages | All GitHub Pages projects of one account share `<user>.github.io` and therefore its storage |
 
