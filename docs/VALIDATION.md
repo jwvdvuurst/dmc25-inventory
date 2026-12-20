@@ -2,7 +2,7 @@
 
 This file records what has been checked, how it was checked, and what has not been checked. Evidence statuses: **pass**, **fail**, **blocked**, **not-run**, **not-applicable**.
 
-State: commit `971570c` and later documentation commits, 2026-12-20. Tools: Python 3.13.5, Node.js 22.23.4, playwright-core 1.57.0 (pinned dev dependency) with Chromium 143 (build 1200) and WebKit 26 (build 2227).
+State: commit `9a86509` and later documentation commits, 2026-12-20. Tools: Python 3.13.5, Node.js 22.23.4, playwright-core 1.57.0 (pinned dev dependency) with Chromium 143 (build 1200) and WebKit 26 (build 2227).
 
 ## Summary
 
@@ -67,7 +67,7 @@ Verdict: accept-with-fixes, no critical or high findings.
 
 | Finding | Status |
 | --- | --- |
-| V1–V11, V13, V14 | fixed in `bd0b83e` |
+| V1–V11, V13, V14 | fixed in `6d5e2be` |
 | V12, V15 (behaviour on a real iPhone) | moved to the manual checklist below |
 | V16 | informational, no change |
 
@@ -88,9 +88,9 @@ Verdict: accept-with-fixes. No security exploit succeeded: no script injection, 
 | A9: catalogue hex not type-checked | info | `typeof` check | closed (closure review) |
 | A10: unused `blob:` in `img-src` | info | removed | closed (closure review) |
 
-The eight new and extended tests for A1–A7 were also run against `bd0b83e`. All 16 runs (8 per engine) fail there, so they detect the old faults.
+The eight new and extended tests for A1–A7 were also run against `6d5e2be`. All 16 runs (8 per engine) fail there, so they detect the old faults.
 
-The closure review re-ran the original exploits at `3781895` in both engines and found five regressions from the restructure. All are fixed in `971570c`; each has a test that fails on `3781895` and passes now.
+The closure review re-ran the original exploits at `5126b20` in both engines and found five regressions from the restructure. All are fixed in `9a86509`; each has a test that fails on `5126b20` and passes now.
 
 | Finding | Severity | Fix | Status |
 | --- | --- | --- | --- |
@@ -133,3 +133,15 @@ Do these on the iPhone that will use the app, in Safari (not a private tab), wit
 12. Turn on flight mode, close the app, open it again from the icon, and note whether it opens.
 13. Turn the phone to landscape and check that nothing falls off the screen.
 14. Note the iOS version and the result of each step.
+
+## Commit identifiers
+
+The history was rewritten once, before the first push, to set the author. Commit messages written before that still use the old identifiers:
+
+| Old | Current | Commit |
+| --- | --- | --- |
+| `32f9038` | `e2fd8da` | initial candidate for independent review |
+| `9b2edac` | `d1403fc` | protect index.html bytes; correct documentation figures |
+| `bd0b83e` | `6d5e2be` | verifier findings V1–V11, V14 |
+| `3781895` | `5126b20` | adversarial findings A1–A7, A9, A10 |
+| `971570c` | `9a86509` | closure-review regressions R1–R5 |
