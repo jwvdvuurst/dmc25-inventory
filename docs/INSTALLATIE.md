@@ -33,6 +33,7 @@ Elke dienst die een los HTML-bestand via `https://` aanbiedt werkt ook, bijvoorb
 - **Houd het adres altijd hetzelfde.** De inventaris hoort bij het webadres. Bij een nieuw adres begint de app leeg (herstel dan met een back-up).
 - **Een nieuwe versie plaatsen?** Vervang `index.html` op dezelfde plek. De inventaris blijft bewaard.
 - Stuur het adres naar de iPhone-gebruiker, bijvoorbeeld via Berichten of e-mail.
+- **Deel het webadres niet met andere eigen projecten.** Alle GitHub Pages-sites van één account delen het adres `https://<naam>.github.io`, en daarmee ook de opslag van de browser. Een andere site op dat adres kan de inventaris dus lezen. Zet daar alleen pagina's die je vertrouwt, of gebruik een apart account of een eigen domeinnaam.
 
 ---
 
@@ -44,7 +45,7 @@ Tik op de link die je hebt gekregen. Opent hij in een andere app of browser? Kop
 
 ### Stap 2: Zet de app op je beginscherm
 
-1. Tik onderin (of bovenin) op de knop **Deel**: het vierkantje met een pijl omhoog.
+1. Tik op de knop **Deel**: het vierkantje met een pijl omhoog, onderin of bovenin het scherm. Zie je die knop niet? Tik dan eerst op **•••** (drie puntjes) en daarna op **Deel**.
 2. Scrol omlaag en tik op **Zet op beginscherm**.
 3. Staat er een schakelaar **Open als webapp**? Laat die aan.
 4. Pas eventueel de naam aan (bijvoorbeeld *DMC garen*) en tik op **Voeg toe**.
@@ -69,9 +70,15 @@ Zodra je je kleuren hebt aangevinkt: ga naar **Beheer**, tik op **Inventaris exp
 | --- | --- |
 | Geen optie *Zet op beginscherm* | Controleer dat je in Safari zit, niet in een andere browser of in de voorbeeldweergave van Mail. |
 | De app is leeg na installeren | Normaal als je eerst in Safari hebt aangevinkt: zet je back-up terug (zie stap 3). |
-| Melding *opslaan is niet mogelijk* | Je gebruikt waarschijnlijk Privé-navigatie. Open de link in een gewoon Safari-venster. |
+| Melding *opslaan is niet mogelijk* | Open de app via het icoon op je beginscherm, of in een gewoon Safari-venster. |
+| Kleuren zijn weg na het sluiten | Je gebruikte misschien een **privétabblad**. Safari wist dan alles bij sluiten, zonder melding vooraf. Gebruik altijd het icoon. |
 | De app opent niet zonder internet | Zie hieronder. |
 
 ## Zonder internet (in de winkel)
 
-Is de app al geopend, dan werkt hij zonder internet gewoon door: zoeken, aanvinken en de lijst met ontbrekende kleuren. Heeft je iPhone de app helemaal afgesloten, dan heeft hij bij opnieuw openen soms internet nodig om het bestand te laden. Tip: open de app thuis even voordat je naar de winkel gaat en laat hem op de achtergrond openstaan.
+Is de app al geopend, dan werkt hij zonder internet gewoon door: zoeken, aanvinken en de lijst met ontbrekende kleuren. Heeft je iPhone de app helemaal afgesloten, dan heeft hij bij opnieuw openen **meestal** internet nodig.
+
+Tips voor in de winkel:
+
+- Kies thuis **Ontbrekend**, tik op **Kopieer boodschappenlijst** en plak de lijst in Notities. Die lijst werkt altijd, ook zonder internet.
+- Open de app thuis even en laat hem op de achtergrond openstaan.

@@ -38,8 +38,12 @@ class CatalogueTests(unittest.TestCase):
 
     def test_unique_ids_and_names(self) -> None:
         self.assertEqual(len(set(IDS)), len(IDS))
-        self.assertEqual(len({c["nameNL"].casefold() for c in COLOURS}), len(COLOURS))
-        self.assertEqual(len({c["nameEN"].casefold() for c in COLOURS}), len(COLOURS))
+        # 158 and 791 share their source name; no source supports a correction (DATA-SOURCES.md).
+        for field in ("nameNL", "nameEN"):
+            groups = {}
+            for c in COLOURS:
+                groups.setdefault(c[field].casefold(), set()).add(c["id"])
+            self.assertEqual([ids for ids in groups.values() if len(ids) > 1], [{"158", "791"}], field)
 
     def test_leading_zero_range_01_to_35(self) -> None:
         expected = [f"{n:02d}" for n in range(1, 36)]

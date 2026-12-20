@@ -333,8 +333,8 @@
   },
   {
    "id": "158",
-   "nameEN": "Cornflower Blue Medium Very Dark",
-   "nameNL": "Midden-zeer donker korenbloemblauw",
+   "nameEN": "Cornflower Blue Very Dark",
+   "nameNL": "Zeer donker korenbloemblauw",
    "hex": "#4C526E",
    "colourFamily": "blue"
   },
@@ -404,14 +404,14 @@
   {
    "id": "168",
    "nameEN": "Pewter Very Light",
-   "nameNL": "Zeer licht peauter",
+   "nameNL": "Zeer licht tinkleur",
    "hex": "#D1D1D1",
    "colourFamily": "grey-black"
   },
   {
    "id": "169",
    "nameEN": "Pewter Light",
-   "nameNL": "Licht peauter",
+   "nameNL": "Licht tinkleur",
    "hex": "#848484",
    "colourFamily": "grey-black"
   },

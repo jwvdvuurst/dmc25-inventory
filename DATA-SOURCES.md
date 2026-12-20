@@ -23,9 +23,9 @@ DMC did not publish per-shade names, colour values, a Dutch-language catalogue, 
 | --- | --- |
 | makebead rows | 489, all unique |
 | Stitchmate codes | 489, identical set |
-| Present in DMC's official code list | 489 of 489 |
+| Present in DMC's official code list | 489 of 489 (DMC writes `BLANC` and `ECRU`; matched case-insensitively) |
 | Official codes not in the catalogue | 19: `48 51 52 53 57 67 69 90 92 93 94 99 105 106 107 111 115 121 125` — DMC's variegated shades, excluded as not solid |
-| Crosstela extra codes | 18: `337 609 3880–3895`, none in DMC's official list; excluded as unverified |
+| Crosstela extra codes | 18: `337 609 3880–3895`, none in DMC's current official list (NL store page); excluded as unverified. Someone who owns older skeins with these numbers cannot record them in this version |
 | `01`–`35`, `Blanc`, `B5200`, `Ecru` | All present; leading zeroes preserved |
 | Metallic, Light Effects, Étoile, Color Variations (`4000`-range), Coloris, Satin | Absent from all sources used; no such code in the catalogue |
 | Discontinued colours | None marked: no source gave reliable evidence, so the field is omitted |
@@ -40,13 +40,17 @@ DMC did not publish per-shade names, colour values, a Dutch-language catalogue, 
 | --- | --- | --- | --- |
 | 3802 | Antique Mauve Very Darkv | Antique Mauve Very Dark | Typo; Stitchmate "very dark" |
 | 552 | Violet&nbsp;&nbsp;Medium (double space) | Violet Medium | Whitespace |
-| 158 | Cornflower Blue&nbsp;&nbsp;Very Dark | Cornflower Blue Medium Very Dark | A missing word at the double space made it identical to `791`; Stitchmate names `158` "Cornflower Blue medium". **Residual uncertainty**: the exact official wording was not visible on DMC's site |
+| 158 | Cornflower Blue&nbsp;&nbsp;Very Dark | Cornflower Blue Very Dark | Whitespace only. See the note below |
 | 3809, 924, 3829, 3770 | "Vy" | "Very" | Abbreviation |
 | 561 | Celadon Green VD | Celadon Green Very Dark | Abbreviation. Stitchmate calls it "Jade very dark" — reported, not changed |
 | 319, 890, 471, 470, 934 | "Grn" | "Green" | Abbreviation |
 | 19 | Autumn Gold medium Light | Autumn Gold Medium Light | Capitalisation |
 
 "Fuschia" (colours `33`–`35`) is kept as spelled in the source.
+
+**`158` and `791` share a name.** makebead names both "Cornflower Blue Very Dark"; the double space in `158` suggests a lost word, and Stitchmate calls `158` "Cornflower Blue medium" (which is `793`'s name). No retrieved source states a distinct full name, so none was invented. The DMC number distinguishes them in the app.
+
+**Discontinued.** makebead has a `discontinued` column; it is `false` for all 489 rows. No other source gave reliable discontinuation evidence, so the field is omitted from the catalogue.
 
 **Hex values.** No two sources give identical hex values for any colour; differences per RGB channel reach 85 (for example `04`: makebead `#AEAEB1`, Crosstela `#676464`; `603`: `#FFA4BE` versus `#E94F8C`). The values are digital approximations made by different people. The app shows makebead's values and states that swatches are indicative.
 
@@ -58,7 +62,9 @@ DMC publishes no Dutch colour names on the pages that could be read, so all Dutc
 2. Each of the 145 base phrases has a reviewed Dutch translation in `scripts/generate-catalogue.py` (for example "Dusty Rose" → "oudroze", "Navy Blue" → "marineblauw").
 3. Modifiers map to fixed Dutch prefixes: Light → licht, Dark → donker, Medium → midden, Very → zeer, Ultra Very → ultra, Ultra → extra.
 4. Simple colour words form natural Dutch compounds ("Red Dark" → "Donkerrood", "Blue Very Light" → "Zeer lichtblauw"); other bases stay separate ("Zeer donker oudroze").
-5. The build fails on any untranslated word or any duplicate Dutch or English name.
+5. The build fails on any untranslated word or any unexpected duplicate name.
+
+The translations have not been reviewed by a native-speaking embroidery expert. Some are deliberately literal (for example "Medium Very Dark" → "midden-zeer donker"); improvements are welcome in the `BASES` and `MODIFIER_NL` tables.
 
 Dutch names used by retailers may differ. Search always also matches the English name and the number.
 

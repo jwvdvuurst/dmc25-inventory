@@ -49,9 +49,10 @@ Only owned colours are stored; the catalogue is never duplicated.
 
 - Every change is written immediately and read back; the app says "Opgeslagen" only when the read-back matches.
 - If storage is blocked (for example Private Browsing) the app works in memory and shows a permanent warning.
-- Damaged stored data is first copied to `dmc25.inventory.v1.beschadigd.<timestamp>` and offered for download. If that copy fails, saving is disabled rather than overwriting it.
+- Damaged stored data is first copied to `dmc25.inventory.v1.beschadigd.<timestamp>` (once per distinct value) and stays downloadable from *Beheer → Bewaarde beschadigde gegevens* until the user deletes it after confirmation. If that copy fails, saving is disabled rather than overwriting it.
+- Safari Private tabs allow storage but discard it when the tab closes, without any signal to the page. The app cannot detect this; the guides warn against it.
 - Data from a newer schema version is never overwritten; the app runs read-only.
-- `schemaVersion` plus a migration table (`Inventory.MIGRATIONS`) supports future formats; a legacy array format is already migrated.
+- `schemaVersion` plus a migration table (`Inventory.MIGRATIONS`) supports future formats. The table contains one migration from a hypothetical version 0 (a plain array of IDs) that exercises the mechanism in tests.
 - Owned identifiers that are not in the current catalogue are kept and saved again, so a catalogue update never loses data; they are not counted in the statistics.
 - `navigator.storage.persist()` is requested where available (advisory).
 - Storage belongs to the device, browser, and website origin. On iPhone, Safari and the home-screen app have separate storage, and website data can be removed by the user or by the system. Regular exports are the real safeguard.
@@ -73,8 +74,9 @@ Assets: the personal inventory (low sensitivity, but personal), and the integrit
 | Compromised hosting account | Out of scope of the file; protect the account with 2FA | A modified `index.html` on the host would run with the user's data |
 | Data loss | Read-back verification, quarantine, read-only mode, export reminders | Browser or OS may still delete data; mitigated only by backups |
 | Tracking | No analytics, no external requests, `no-referrer` | None identified |
+| Other pages on the same origin | Host the app on an origin with only trusted pages | All GitHub Pages projects of one account share `<user>.github.io` and therefore its storage |
 
-No `eval`, `new Function`, inline event handlers, or style attributes are used; static tests enforce this.
+No `eval`, `new Function`, inline event handlers, or `style` attributes in the markup are used; static tests enforce this. The script sets swatch colours and the progress bar through the CSSOM (`element.style`), which the CSP permits; swatch values are validated against `^#[0-9A-F]{6}$` first.
 
 ## Offline behaviour
 

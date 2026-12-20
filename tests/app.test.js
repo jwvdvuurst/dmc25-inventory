@@ -116,6 +116,10 @@ for (const engine of [chromium, webkit]) {
             const { context, page } = await open(browser);
             await search(page, "310");
             assert.equal((await shownIds(page))[0], "310");
+            await search(page, "DMC 310");
+            assert.equal((await shownIds(page))[0], "310", "DMC prefix is ignored");
+            await search(page, "dmc310");
+            assert.equal((await shownIds(page))[0], "310");
             await search(page, "b5200");
             assert.deepEqual(await shownIds(page), ["B5200"]);
             await search(page, "31");
@@ -268,6 +272,46 @@ for (const engine of [chromium, webkit]) {
             await context.close();
         });
 
+        test("damaged data is quarantined once and stays recoverable from Beheer", async () => {
+            const init = { script: (k) => { if (!localStorage.getItem("seed-done")) { localStorage.setItem(k, "{broken"); } }, arg: KEY };
+            const { context, page } = await open(browser, { init });
+            await page.reload();
+            await page.waitForSelector("#list li");
+            const copies = await page.evaluate((k) => Object.keys(localStorage).filter((x) => x.startsWith(k + ".beschadigd.")).length, KEY);
+            assert.equal(copies, 1, "one copy per distinct damaged value");
+            assert.equal(await page.isVisible("#recovery"), true);
+            const [download] = await Promise.all([page.waitForEvent("download"), page.click("#recovery-download")]);
+            assert.match(fs.readFileSync(await download.path(), "utf-8"), /\{broken/);
+            await page.evaluate(() => localStorage.setItem("seed-done", "1"));
+            page.once("dialog", (d) => d.accept());
+            await page.click("#recovery-delete");
+            assert.equal(await page.isHidden("#recovery"), true);
+            await context.close();
+        });
+
+        test("ids without a leading zero are recognised; unknown ids are not counted as owned", async () => {
+            const { context, page } = await open(browser);
+            await importFile(page, "b.json", JSON.stringify({ schemaVersion: 1, owned: { "1": true, "310": true, "9999": true } }));
+            await page.waitForSelector("#import-review:not([hidden])");
+            assert.match(await page.textContent("#import-summary-title"), /bevat 2 kleur/);
+            page.once("dialog", (d) => d.accept());
+            await page.click("#import-replace");
+            assert.equal(await rowFor(page, "01").isChecked(), true);
+            await context.close();
+        });
+
+        test("replace always asks for confirmation", async () => {
+            const { context, page } = await open(browser);
+            await importFile(page, "b.json", JSON.stringify({ schemaVersion: 1, owned: { "310": true } }));
+            await page.waitForSelector("#import-review:not([hidden])");
+            let asked = false;
+            page.once("dialog", (d) => { asked = true; d.dismiss(); });
+            await page.click("#import-replace");
+            assert.equal(asked, true);
+            assert.equal(await rowFor(page, "310").isChecked(), false);
+            await context.close();
+        });
+
         test("corrupted storage is quarantined, never silently overwritten", async () => {
             const init = { script: (k) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, "{broken"); sessionStorage.setItem("seeded", "1"); } }, arg: KEY };
             const { context, page } = await open(browser, { init });
@@ -362,7 +406,7 @@ for (const engine of [chromium, webkit]) {
                 const { context, page } = await open(browser, { viewport });
                 const m = await page.evaluate(() => {
                     const rect = (el) => el.getBoundingClientRect();
-                    const targets = [...document.querySelectorAll("button, select, .segmented span, label.row, input[type=search]")]
+                    const targets = [...document.querySelectorAll("button, select, a, .segmented span, label.row, input[type=search], input[type=file]")]
                         .filter((el) => el.offsetParent !== null && !el.closest("[hidden]"))
                         .map((el) => ({ id: el.id || el.className || el.textContent.trim().slice(0, 20), h: rect(el).height, w: rect(el).width }));
                     return { scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth,

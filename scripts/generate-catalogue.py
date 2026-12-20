@@ -42,11 +42,13 @@ WORD_FIXES = {"Darkv": "Dark", "Grn": "Green", "VD": "Very Dark", "Vy": "Very", 
 
 # Whole-name corrections that need evidence beyond a spelling fix. Each entry
 # states its evidence; see DATA-SOURCES.md "Source discrepancies".
-NAME_OVERRIDES = {
-    # Source has a double space where a word is missing ("Cornflower Blue  Very Dark"),
-    # which duplicates 791's name; Stitchmate names 158 "Cornflower Blue medium".
-    "158": "Cornflower Blue Medium Very Dark",
+NAME_OVERRIDES: dict[str, str] = {
+    # Intentionally empty. 158 ("Cornflower Blue  Very Dark") probably lost a word,
+    # but no retrieved source states the full name, so it is not reconstructed.
 }
+# Identifier groups allowed to share a name because the source gives them the same
+# name and no source supports a correction. The DMC number distinguishes them.
+ALLOWED_DUPLICATE_NAMES = [{"158", "791"}]
 
 MODIFIERS = {"Ultra", "Very", "Light", "Dark", "Medium"}
 # English trailing modifier -> Dutch prefix.
@@ -173,7 +175,7 @@ BASES = {
     "Peach": ("perzik", False, O),
     "Peacock Blue": ("pauwblauw", False, B),
     "Pearl Gray": ("parelgrijs", False, G),
-    "Pewter": ("peauter", False, G),
+    "Pewter": ("tinkleur", False, G),
     "Pewter Gray": ("tingrijs", False, G),
     "Pine Green": ("dennengroen", False, GR),
     "Pink": ("roze", True, P),
@@ -302,8 +304,8 @@ def build(csv_path: Path, official_ids: Path | None) -> tuple[list[dict], dict]:
     report = {
         "count": len(colours),
         "corrections": corrections,
-        "duplicateDutchNames": duplicates([c["nameNL"].casefold() for c in colours]),
-        "duplicateEnglishNames": duplicates([c["nameEN"].casefold() for c in colours]),
+        "duplicateDutchNames": unexpected_duplicates(colours, "nameNL"),
+        "duplicateEnglishNames": unexpected_duplicates(colours, "nameEN"),
     }
     if official_ids:
         official = {
@@ -322,11 +324,11 @@ def build(csv_path: Path, official_ids: Path | None) -> tuple[list[dict], dict]:
     return colours, report
 
 
-def duplicates(values: list[str]) -> list[str]:
-    seen, dupes = set(), set()
-    for value in values:
-        (dupes if value in seen else seen).add(value)
-    return sorted(dupes)
+def unexpected_duplicates(colours: list[dict], field: str) -> list[str]:
+    groups: dict[str, set[str]] = {}
+    for colour in colours:
+        groups.setdefault(colour[field].casefold(), set()).add(colour["id"])
+    return sorted(name for name, ids in groups.items() if len(ids) > 1 and ids not in ALLOWED_DUPLICATE_NAMES)
 
 
 def csp_hash(text: str) -> str:

@@ -6,7 +6,7 @@ Met deze app houd je bij welke kleuren DMC-borduurgaren (Mouliné Spécial 25) j
 
 Open de app met het icoon **DMC garen** op je beginscherm. Staat het icoon er nog niet? Volg dan [De app op je iPhone zetten](INSTALLATIE.md).
 
-Gebruik altijd het icoon en niet Safari: het icoon en Safari bewaren hun gegevens elk apart.
+Gebruik altijd het icoon en niet Safari: het icoon en Safari bewaren hun gegevens elk apart. Gebruik de app nooit in een **privétabblad**: Safari wist dan alles zodra je het tabblad sluit, zonder waarschuwing.
 
 ## Bovenaan: je overzicht
 
@@ -64,11 +64,12 @@ Onder **Inventaris wissen** kun je opnieuw beginnen. De app vraagt eerst of je h
 
 ## Meldingen
 
-- **Opslaan is niet mogelijk**: je gebruikt waarschijnlijk Privé-navigatie. Open de app via het icoon of in een gewoon Safari-venster.
+- **Opslaan is niet mogelijk**: open de app via het icoon op je beginscherm.
 - **Opslaan is mislukt**: maak meteen een back-up en probeer het later opnieuw.
-- **De opgeslagen inventaris was beschadigd**: de app heeft een kopie bewaard. Zet je laatste back-up terug.
+- **De opgeslagen inventaris was beschadigd**: de app heeft een kopie bewaard. Zet je laatste back-up terug. De bewaarde kopie vind je onder **Beheer → Bewaarde beschadigde gegevens**; download die en bewaar hem, zodat iemand hem later kan proberen te herstellen.
 
 ## Goed om te weten
 
 - Nederlandse kleurnamen zijn vertalingen en kunnen afwijken van de namen in winkels. Het nummer is altijd leidend.
-- Zonder internet werkt de app gewoon door zolang hij geopend is. Na volledig afsluiten heeft hij soms even internet nodig om opnieuw te starten.
+- Zonder internet werkt de app gewoon door zolang hij geopend is. Na volledig afsluiten heeft hij meestal internet nodig om opnieuw te starten. Ga je naar een winkel zonder bereik? Kopieer dan thuis de boodschappenlijst naar Notities.
+- Zoeken op `DMC 310` werkt ook: het woord DMC wordt genegeerd.
