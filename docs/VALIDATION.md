@@ -2,7 +2,7 @@
 
 This file records what has been checked, how it was checked, and what has not been checked. Evidence statuses: **pass**, **fail**, **blocked**, **not-run**, **not-applicable**.
 
-State: commit `3781895`, 2026-12-20. Tools: Python 3.13.5, Node.js 22.23.4, playwright-core 1.57.0 (pinned dev dependency) with Chromium 143 (build 1200) and WebKit 26 (build 2227).
+State: commit `971570c` and later documentation commits, 2026-12-20. Tools: Python 3.13.5, Node.js 22.23.4, playwright-core 1.57.0 (pinned dev dependency) with Chromium 143 (build 1200) and WebKit 26 (build 2227).
 
 ## Summary
 
@@ -10,10 +10,10 @@ State: commit `3781895`, 2026-12-20. Tools: Python 3.13.5, Node.js 22.23.4, play
 | --- | --- | --- |
 | Catalogue generation and data validation | 489 colours, all checks in the generator | pass |
 | Data and static tests (`tests/test_catalogue.py`) | 18/18 | pass |
-| Browser tests, Chromium (`tests/app.test.js`) | 38/38 | pass |
-| Browser tests, WebKit (`tests/app.test.js`) | 38/38 | pass |
+| Browser tests, Chromium (`tests/app.test.js`) | 42/42 | pass |
+| Browser tests, WebKit (`tests/app.test.js`) | 42/42 | pass |
 | Independent verifier review | accept-with-fixes; fixes applied | pass |
-| Adversarial review | accept-with-fixes; fixes applied, closure review: see below | see below |
+| Adversarial review and closure review | accept-with-fixes; findings and regressions fixed; one documented limit (A4) | pass |
 | Physical iPhone, real Safari, VoiceOver | not available | not-run |
 
 WebKit in Playwright is the engine Safari uses, but it is not Safari on iOS. It runs on a desktop with a simulated viewport and touch input. Passing tests there do not prove behaviour on an iPhone. See [Not verified](#not-verified).
@@ -44,7 +44,7 @@ The browser tests need locally installed Playwright browsers of the builds above
 | Export, import with merge or replace, confirmation | `export downloads…`, `export uses the share sheet…`, `import merge and replace…`, `replace always asks for confirmation`, `A2: …` |
 | Invalid imports change nothing | `invalid imports are rejected…` (malformed JSON, newer schema, missing version, wrong types, markup in keys, legacy array with non-strings, deep nesting, bidi characters, other app, oversized file) |
 | Reset with confirmation | `reset requires confirmation` |
-| No silent data loss | `corrupted storage…`, `damaged data is quarantined once…`, `failed save is reported…`, `unavailable storage…`, `schema migration…`, `catalogue update keeps unknown owned identifiers`, `A1`–`A6` tests |
+| No silent data loss | `corrupted storage…`, `damaged data is quarantined once…`, `failed save is reported…`, `unavailable storage…`, `schema migration…`, `catalogue update keeps unknown owned identifiers`, `A1`–`A6` and `R1`–`R4/R5` tests |
 | Mobile layout: 320–430 px wide, landscape, desktop | layout tests at 320×568, 375×667, 390×844, 430×932, 844×390, 1280×800: no horizontal scroll, touch targets at least 44 px, input text 16 px |
 | Accessibility | `keyboard operation and accessible names`; contrast tests in light and dark mode; accessibility review during development |
 | Content Security Policy | `test_csp_hashes_match_inline_code`, `test_no_dynamic_code_or_html_injection`, `test_no_inline_style_attributes_or_handlers`; the browser tests report CSP violations as console errors and fail on them |
@@ -77,18 +77,30 @@ Verdict: accept-with-fixes. No security exploit succeeded: no script injection, 
 
 | Finding | Severity | Fix | Status |
 | --- | --- | --- | --- |
-| A1: newer or damaged data from another tab overwritten | medium | every save re-reads storage; newer data locks saving; damaged data is copied aside first | fixed in `3781895`; closure review pending |
-| A2: import applied a stale snapshot | medium | import compared and applied as an operation at that moment | fixed in `3781895`; closure review pending |
-| A3: cross-tab update discarded unsaved changes | low | unsaved operations kept and replayed | fixed in `3781895`; closure review pending |
-| A4: whole-record race between tabs | low | operations replayed on freshly read data; a race within the same instant remains possible | fixed in `3781895`; closure review pending |
-| A5: one bad stored entry emptied the inventory | low | bad entries skipped after copying the original aside | fixed in `3781895`; closure review pending |
-| A6: permanent read-only state, misleading export | low | "set aside and continue" action; export warns | fixed in `3781895`; closure review pending |
-| A7: loose legacy parsing, English engine errors, bidi echo | info | strict migration, Dutch messages, characters stripped | fixed in `3781895`; closure review pending |
+| A1: newer or damaged data from another tab overwritten | medium | every save re-reads storage; newer data locks saving; damaged data is copied aside first | closed (closure review) |
+| A2: import applied a stale snapshot | medium | import compared and applied as an operation at that moment | closed (closure review) |
+| A3: cross-tab update discarded unsaved changes | low | unsaved operations kept and replayed | closed (closure review) |
+| A4: whole-record race between tabs | low | operations replayed on freshly read data | partly closed: ticks a few milliseconds apart are kept; truly simultaneous saves in two tabs can still lose a tick, because browsers synchronise `localStorage` between processes with a delay and offer no locking. Accepted as a known limit; one person cannot tap two tabs at once |
+| A5: one bad stored entry emptied the inventory | low | bad entries skipped after copying the original aside | closed (closure review) |
+| A6: permanent read-only state, misleading export | low | "set aside and continue" action; export warns | closed (closure review) |
+| A7: loose legacy parsing, English engine errors, bidi echo | info | strict migration, Dutch messages, characters stripped | closed (closure review) |
 | A8: shared origin on GitHub Pages; test hook ships | low | documented in INSTALLATIE and ARCHITECTURE; hook kept (it gives no more than any same-origin script has) | accepted risk |
-| A9: catalogue hex not type-checked | info | `typeof` check | fixed in `3781895` |
-| A10: unused `blob:` in `img-src` | info | removed | fixed in `3781895` |
+| A9: catalogue hex not type-checked | info | `typeof` check | closed (closure review) |
+| A10: unused `blob:` in `img-src` | info | removed | closed (closure review) |
 
 The eight new and extended tests for A1–A7 were also run against `bd0b83e`. All 16 runs (8 per engine) fail there, so they detect the old faults.
+
+The closure review re-ran the original exploits at `3781895` in both engines and found five regressions from the restructure. All are fixed in `971570c`; each has a test that fails on `3781895` and passes now.
+
+| Finding | Severity | Fix | Status |
+| --- | --- | --- | --- |
+| R1: "saving disabled" stayed after damaged data was copied aside and saving worked | low | lock cleared once the copy succeeds or a verified save happens | fixed |
+| R2: Vervangen and Wissen removed stored numbers outside the catalogue while the dialog said 0 | low | summary and dialogs count and name those numbers | fixed |
+| R3: an outdated damage notice stayed after another tab repaired the data | info | notice cleared on a clean read from another tab | fixed |
+| R4: setting data aside started from an empty inventory | info | continues from this tab's inventory; the dialog states the number | fixed |
+| R5: setting aside could remove a value written meanwhile without copying it | info | checks the stored value is the copied one, otherwise aborts and re-reads | fixed |
+
+The R fixes have been tested but not re-reviewed by the adversarial reviewer.
 
 ## Not verified
 
