@@ -1,0 +1,123 @@
+# Validation
+
+This file records what has been checked, how it was checked, and what has not been checked. Evidence statuses: **pass**, **fail**, **blocked**, **not-run**, **not-applicable**.
+
+State: commit `3781895`, 2026-12-20. Tools: Python 3.13.5, Node.js 22.23.4, playwright-core 1.57.0 (pinned dev dependency) with Chromium 143 (build 1200) and WebKit 26 (build 2227).
+
+## Summary
+
+| Check | Result | Status |
+| --- | --- | --- |
+| Catalogue generation and data validation | 489 colours, all checks in the generator | pass |
+| Data and static tests (`tests/test_catalogue.py`) | 18/18 | pass |
+| Browser tests, Chromium (`tests/app.test.js`) | 38/38 | pass |
+| Browser tests, WebKit (`tests/app.test.js`) | 38/38 | pass |
+| Independent verifier review | accept-with-fixes; fixes applied | pass |
+| Adversarial review | accept-with-fixes; fixes applied, closure review: see below | see below |
+| Physical iPhone, real Safari, VoiceOver | not available | not-run |
+
+WebKit in Playwright is the engine Safari uses, but it is not Safari on iOS. It runs on a desktop with a simulated viewport and touch input. Passing tests there do not prove behaviour on an iPhone. See [Not verified](#not-verified).
+
+## How to reproduce
+
+```sh
+python -I scripts/generate-catalogue.py <path>/dmc-floss.csv --official-ids data/dmc-official-ids.json
+python -I -m unittest discover -s tests -p "test_*.py"
+cd tests && npm ci --ignore-scripts && node --test --test-concurrency=1
+```
+
+The browser tests need locally installed Playwright browsers of the builds above. They start a loopback HTTP server and do not use the network.
+
+## Requirements traceability
+
+| Requirement | Evidence |
+| --- | --- |
+| One self-contained `index.html`, no frameworks, CDN, backend or analytics | static tests `test_single_file_deliverable`, `test_no_remote_resources`; browser tests fail on any request other than the page itself |
+| Complete Mouliné Spécial 25 catalogue (489 colours, 01–35, B5200, Blanc, Ecru) | generator checks; `test_count`, `test_leading_zero_range_01_to_35`, `test_named_whites_present`, `test_every_id_is_an_official_dmc_shade`, `test_specialty_lines_excluded` |
+| Dutch and English names | `test_names_complete`, `test_unique_ids_and_names` (one documented duplicate: 158/791); Dutch names are generated translations, not reviewed by a native speaker with thread expertise |
+| Dutch interface, title "Mijn DMC borduurgaren" | `initial empty inventory and full catalogue` |
+| One-tap ownership toggle, statistics | `mark and unmark ownership…`, `touch tap toggles a row…` |
+| Persistence on the device | `persists after reload and after reopening` |
+| Search (number, partial number, "DMC 310", Dutch, English, accents, case) | `search by number…`, `search responds quickly…` (under 20 ms) |
+| Filters and sorting | `combined search, ownership filter and family filter`, `all sorting modes, natural numeric order` |
+| Shopping list | `shopping list copies the filtered missing colours` |
+| Export, import with merge or replace, confirmation | `export downloads…`, `export uses the share sheet…`, `import merge and replace…`, `replace always asks for confirmation`, `A2: …` |
+| Invalid imports change nothing | `invalid imports are rejected…` (malformed JSON, newer schema, missing version, wrong types, markup in keys, legacy array with non-strings, deep nesting, bidi characters, other app, oversized file) |
+| Reset with confirmation | `reset requires confirmation` |
+| No silent data loss | `corrupted storage…`, `damaged data is quarantined once…`, `failed save is reported…`, `unavailable storage…`, `schema migration…`, `catalogue update keeps unknown owned identifiers`, `A1`–`A6` tests |
+| Mobile layout: 320–430 px wide, landscape, desktop | layout tests at 320×568, 375×667, 390×844, 430×932, 844×390, 1280×800: no horizontal scroll, touch targets at least 44 px, input text 16 px |
+| Accessibility | `keyboard operation and accessible names`; contrast tests in light and dark mode; accessibility review during development |
+| Content Security Policy | `test_csp_hashes_match_inline_code`, `test_no_dynamic_code_or_html_injection`, `test_no_inline_style_attributes_or_handlers`; the browser tests report CSP violations as console errors and fail on them |
+
+## Data validation
+
+Sources and their discrepancies are in [DATA-SOURCES.md](../DATA-SOURCES.md). In short:
+
+- The makebead CSV (pinned commit and SHA-256) and Stitchmate list the same 489 identifiers.
+- All 489 appear in DMC's own product list of 508 identifiers. The other 19 are variegated colours, which are a different product.
+- Crosstela lists 18 more identifiers that are not in DMC's list. They are excluded.
+- Hex values differ between every pair of sources, by up to 85 per channel. Swatches are labelled as indicative.
+- 14 spelling corrections to English names are documented in the generator.
+
+## Reviews
+
+### Independent verifier
+
+Verdict: accept-with-fixes, no critical or high findings.
+
+| Finding | Status |
+| --- | --- |
+| V1–V11, V13, V14 | fixed in `bd0b83e` |
+| V12, V15 (behaviour on a real iPhone) | moved to the manual checklist below |
+| V16 | informational, no change |
+
+### Adversarial review
+
+Verdict: accept-with-fixes. No security exploit succeeded: no script injection, no data exfiltration, no prototype pollution, and no CSP bypass in either engine. It demonstrated data-loss paths.
+
+| Finding | Severity | Fix | Status |
+| --- | --- | --- | --- |
+| A1: newer or damaged data from another tab overwritten | medium | every save re-reads storage; newer data locks saving; damaged data is copied aside first | fixed in `3781895`; closure review pending |
+| A2: import applied a stale snapshot | medium | import compared and applied as an operation at that moment | fixed in `3781895`; closure review pending |
+| A3: cross-tab update discarded unsaved changes | low | unsaved operations kept and replayed | fixed in `3781895`; closure review pending |
+| A4: whole-record race between tabs | low | operations replayed on freshly read data; a race within the same instant remains possible | fixed in `3781895`; closure review pending |
+| A5: one bad stored entry emptied the inventory | low | bad entries skipped after copying the original aside | fixed in `3781895`; closure review pending |
+| A6: permanent read-only state, misleading export | low | "set aside and continue" action; export warns | fixed in `3781895`; closure review pending |
+| A7: loose legacy parsing, English engine errors, bidi echo | info | strict migration, Dutch messages, characters stripped | fixed in `3781895`; closure review pending |
+| A8: shared origin on GitHub Pages; test hook ships | low | documented in INSTALLATIE and ARCHITECTURE; hook kept (it gives no more than any same-origin script has) | accepted risk |
+| A9: catalogue hex not type-checked | info | `typeof` check | fixed in `3781895` |
+| A10: unused `blob:` in `img-src` | info | removed | fixed in `3781895` |
+
+The eight new and extended tests for A1–A7 were also run against `bd0b83e`. All 16 runs (8 per engine) fail there, so they detect the old faults.
+
+## Not verified
+
+These have **not** been tested. They need a real iPhone.
+
+- Safari on iOS and the home-screen web app (status: not-run).
+- VoiceOver (status: not-run).
+- The iOS share sheet and "Bewaar in Bestanden" (status: not-run; only a stubbed `navigator.share` was tested).
+- The home-screen icon from a data-URI `apple-touch-icon` (status: not-run).
+- Downloads from the home-screen web app (status: not-run).
+- Starting the app offline after it has been closed (status: not-run). The page works without a network once loaded; whether iOS shows it again offline after a restart depends on its cache.
+- Private tabs: storage there is discarded when the tab closes, which the page cannot detect (status: not-applicable to automated tests; documented in the guides).
+- Behaviour when iOS deletes website data after a period without use (status: not-run).
+
+## Manual iPhone acceptance checklist
+
+Do these on the iPhone that will use the app, in Safari (not a private tab), with the app on its final web address.
+
+1. Open the page. Check that the title is "Mijn DMC borduurgaren" and the counter shows "0 van 489".
+2. Tap three colours. Check that they are ticked and the counter changes.
+3. Close Safari completely, open the page again, and check that the three colours are still ticked.
+4. Search for "310", "zwart", "black" and "DMC 310". Each search should show DMC 310.
+5. Try the filters "In bezit" and "Ontbreekt", one colour family, and each sort order.
+6. Tap "Kopieer ontbrekende kleuren" and paste into Notes.
+7. Tap "Inventaris exporteren". Check that the share sheet opens and save the file to "Bestanden".
+8. Tick one more colour, then import the saved file with "Samenvoegen". The extra colour should stay.
+9. Add the page to the home screen. Check the icon and name, open it from the icon, and check that it shows the same three or four colours. If it shows none, Safari and the home-screen app do not share storage on this device: export in Safari and import in the app.
+10. In the home-screen app, export again and check where the file ends up.
+11. Turn on VoiceOver. Check that each row is read as "DMC <number> <Dutch name> <English name>", with a tick box, and that the buttons have clear names.
+12. Turn on flight mode, close the app, open it again from the icon, and note whether it opens.
+13. Turn the phone to landscape and check that nothing falls off the screen.
+14. Note the iOS version and the result of each step.

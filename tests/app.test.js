@@ -481,6 +481,73 @@ for (const engine of [chromium, webkit]) {
             await context.close();
         });
 
+        test("R1: once damaged data is copied aside, saving is enabled again", async () => {
+            const init = { script: (k) => {
+                if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, "{broken"); sessionStorage.setItem("seeded", "1"); }
+                const original = Storage.prototype.setItem;
+                Storage.prototype.setItem = function (key, value) {
+                    if (key.indexOf(".beschadigd.") > 0 && !window.__allowCopy) { throw new DOMException("full", "QuotaExceededError"); }
+                    return original.call(this, key, value);
+                };
+            }, arg: KEY };
+            const { context, page } = await open(browser, { init });
+            assert.equal(await page.evaluate(() => window.DMC25.state().lock), "damaged");
+            await page.evaluate(() => { window.__allowCopy = true; });
+            await rowFor(page, "321").check();
+            assert.deepEqual((await stored(page)).owned, { "321": true });
+            assert.deepEqual(await page.evaluate(() => [window.DMC25.state().lock, window.DMC25.state().writable]), [null, true]);
+            assert.match(await page.textContent("#storage-status"), /Opgeslagen op dit apparaat/);
+            await context.close();
+        });
+
+        test("R2: replace and reset name stored numbers outside the catalogue", async () => {
+            const seed = { script: (k) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, JSON.stringify({ schemaVersion: 1, updatedAt: null, owned: { "9999": true, "48": true } })); sessionStorage.setItem("seeded", "1"); } }, arg: KEY };
+            const { context, page } = await open(browser, { init: seed });
+            await importFile(page, "backup.json", JSON.stringify({ schemaVersion: 1, owned: { "310": true } }));
+            await page.waitForSelector("#import-review:not([hidden])");
+            assert.match(await page.textContent("#import-summary"), /plus 2 bewaard\(e\) kleurnummer/);
+            page.once("dialog", (d) => { assert.match(d.message(), /plus 2 bewaard\(e\) kleurnummer/); d.dismiss(); });
+            await page.click("#import-replace");
+            assert.deepEqual(Object.keys((await stored(page)).owned).sort(), ["48", "9999"], "nothing changed after cancel");
+            page.once("dialog", (d) => { assert.match(d.message(), /0 kleur\(en\) plus 2 bewaard\(e\) kleurnummer/); d.dismiss(); });
+            await page.click("#reset");
+            await context.close();
+        });
+
+        test("R3: an outdated damage notice disappears when another tab repairs the data", async () => {
+            const { context, page } = await open(browser);
+            const other = await context.newPage();
+            await other.goto(baseUrl);
+            await other.waitForSelector("#list li");
+            await other.evaluate((k) => localStorage.setItem(k, "{broken"), KEY);
+            await page.waitForSelector('[data-banner="stored"]');
+            await rowFor(other, "310").check();
+            await page.waitForFunction(() => document.querySelector('#list input[data-id="310"]').checked);
+            assert.equal(await page.locator('[data-banner="stored"]').count(), 0);
+            await context.close();
+        });
+
+        test("R4/R5: setting newer data aside keeps this tab's inventory and only replaces what was copied", async () => {
+            const { context, page } = await open(browser);
+            await rowFor(page, "310").check();
+            const other = await context.newPage();
+            await other.goto(baseUrl);
+            await other.waitForSelector("#list li");
+            await other.evaluate((k) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 2, owned: { "999": true } })), KEY);
+            await page.waitForSelector('[data-banner="stored"] button:has-text("Zet deze gegevens apart")');
+            // Another newer value arrives without this tab noticing: set-aside must not remove it uncopied.
+            await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 3, owned: {} })), KEY);
+            page.once("dialog", (d) => d.accept());
+            await page.click('[data-banner="stored"] button:has-text("Zet deze gegevens apart")');
+            assert.equal((await stored(page)).schemaVersion, 3, "unseen value untouched");
+            await page.waitForSelector('[data-banner="stored"] button:has-text("Zet deze gegevens apart")');
+            page.once("dialog", (d) => { assert.match(d.message(), /1 kleur/); d.accept(); });
+            await page.click('[data-banner="stored"] button:has-text("Zet deze gegevens apart")');
+            await rowFor(page, "01").check();
+            assert.deepEqual(Object.keys((await stored(page)).owned).sort(), ["01", "310"], "continued from this tab's inventory");
+            await context.close();
+        });
+
         test("catalogue update keeps unknown owned identifiers", async () => {
             const init = { script: (k) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem(k, JSON.stringify({ schemaVersion: 1, updatedAt: null, owned: { "310": true, "9999": true } })); sessionStorage.setItem("seeded", "1"); } }, arg: KEY };
             const { context, page } = await open(browser, { init });
