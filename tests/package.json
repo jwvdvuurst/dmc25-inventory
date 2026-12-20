@@ -1,0 +1,7 @@
+{
+  "name": "dmc25-inventory-tests",
+  "private": true,
+  "description": "Development-only browser tests. Not part of the deployed application.",
+  "scripts": {"test": "node --test"},
+  "devDependencies": {"playwright-core": "1.57.0"}
+}

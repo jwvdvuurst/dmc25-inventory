@@ -1,0 +1,3436 @@
+{
+ "catalogueVersion": "2026-12-20.85beca5",
+ "source": {
+  "name": "makebead/craft-color-codes data/csv/dmc-floss.csv",
+  "url": "https://github.com/makebead/craft-color-codes/blob/85beca536d40b1a6254dc130d7d5923d96db9f7b/data/csv/dmc-floss.csv",
+  "commit": "85beca536d40b1a6254dc130d7d5923d96db9f7b",
+  "sha256": "66ebd107ace9f373edc185743d2699fc037e46c36428d72c0e8591d695aa0326",
+  "licence": "MIT, Copyright (c) 2026 MakeBead",
+  "retrieved": "2026-12-20"
+ },
+ "colours": [
+  {
+   "id": "B5200",
+   "nameEN": "Snow White",
+   "nameNL": "Sneeuwwit",
+   "hex": "#FFFFFF",
+   "colourFamily": "white-cream"
+  },
+  {
+   "id": "Blanc",
+   "nameEN": "White",
+   "nameNL": "Wit",
+   "hex": "#FCFBF8",
+   "colourFamily": "white-cream"
+  },
+  {
+   "id": "Ecru",
+   "nameEN": "Ecru",
+   "nameNL": "Ecru",
+   "hex": "#F0EADA",
+   "colourFamily": "white-cream"
+  },
+  {
+   "id": "01",
+   "nameEN": "White Tin",
+   "nameNL": "Tinwit",
+   "hex": "#E3E3E6",
+   "colourFamily": "white-cream"
+  },
+  {
+   "id": "02",
+   "nameEN": "Tin",
+   "nameNL": "Tin",
+   "hex": "#D7D7D8",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "03",
+   "nameEN": "Tin Medium",
+   "nameNL": "Midden tin",
+   "hex": "#B8B8BB",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "04",
+   "nameEN": "Tin Dark",
+   "nameNL": "Donker tin",
+   "hex": "#AEAEB1",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "05",
+   "nameEN": "Driftwood Light",
+   "nameNL": "Licht drijfhout",
+   "hex": "#E3CCBE",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "06",
+   "nameEN": "Driftwood Medium Light",
+   "nameNL": "Middellicht drijfhout",
+   "hex": "#DCC6B8",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "07",
+   "nameEN": "Driftwood",
+   "nameNL": "Drijfhout",
+   "hex": "#8F7B6E",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "08",
+   "nameEN": "Driftwood Dark",
+   "nameNL": "Donker drijfhout",
+   "hex": "#6A5046",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "09",
+   "nameEN": "Cocoa Very Dark",
+   "nameNL": "Zeer donker cacao",
+   "hex": "#55200E",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "10",
+   "nameEN": "Tender Green Very Light",
+   "nameNL": "Zeer licht zachtgroen",
+   "hex": "#EDFED9",
+   "colourFamily": "green"
+  },
+  {
+   "id": "11",
+   "nameEN": "Tender Green Light",
+   "nameNL": "Licht zachtgroen",
+   "hex": "#E2EDB5",
+   "colourFamily": "green"
+  },
+  {
+   "id": "12",
+   "nameEN": "Tender Green",
+   "nameNL": "Zachtgroen",
+   "hex": "#CDD99A",
+   "colourFamily": "green"
+  },
+  {
+   "id": "13",
+   "nameEN": "Nile Green Medium Light",
+   "nameNL": "Middellicht nijlgroen",
+   "hex": "#BFF6E0",
+   "colourFamily": "green"
+  },
+  {
+   "id": "14",
+   "nameEN": "Apple Green Pale",
+   "nameNL": "Bleek appelgroen",
+   "hex": "#D0FBB2",
+   "colourFamily": "green"
+  },
+  {
+   "id": "15",
+   "nameEN": "Apple Green",
+   "nameNL": "Appelgroen",
+   "hex": "#D1EDA4",
+   "colourFamily": "green"
+  },
+  {
+   "id": "16",
+   "nameEN": "Chartreuse Light",
+   "nameNL": "Licht chartreuse",
+   "hex": "#C9C258",
+   "colourFamily": "green"
+  },
+  {
+   "id": "17",
+   "nameEN": "Yellow Plum Light",
+   "nameNL": "Licht gele pruim",
+   "hex": "#E5E272",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "18",
+   "nameEN": "Yellow Plum",
+   "nameNL": "Gele pruim",
+   "hex": "#D9D56D",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "19",
+   "nameEN": "Autumn Gold Medium Light",
+   "nameNL": "Middellicht herfstgoud",
+   "hex": "#F7C95F",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "20",
+   "nameEN": "Shrimp",
+   "nameNL": "Garnaal",
+   "hex": "#F7AF93",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "21",
+   "nameEN": "Alizarin Light",
+   "nameNL": "Licht alizarinerood",
+   "hex": "#D79982",
+   "colourFamily": "red"
+  },
+  {
+   "id": "22",
+   "nameEN": "Alizarin",
+   "nameNL": "Alizarinerood",
+   "hex": "#BC604E",
+   "colourFamily": "red"
+  },
+  {
+   "id": "23",
+   "nameEN": "Apple Blossom",
+   "nameNL": "Appelbloesem",
+   "hex": "#EDE2ED",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "24",
+   "nameEN": "White Lavender",
+   "nameNL": "Witlavendel",
+   "hex": "#E0D7EE",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "25",
+   "nameEN": "Lavender Ultra Light",
+   "nameNL": "Extra licht lavendel",
+   "hex": "#DAD2E9",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "26",
+   "nameEN": "Lavender Pale",
+   "nameNL": "Bleek lavendel",
+   "hex": "#D7CAE6",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "27",
+   "nameEN": "White Violet",
+   "nameNL": "Witviolet",
+   "hex": "#F0EEF9",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "28",
+   "nameEN": "Eggplant Medium Light",
+   "nameNL": "Middellicht aubergine",
+   "hex": "#9086A9",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "29",
+   "nameEN": "Eggplant",
+   "nameNL": "Aubergine",
+   "hex": "#674076",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "30",
+   "nameEN": "Blueberry Medium Light",
+   "nameNL": "Middellicht bosbes",
+   "hex": "#7D77A5",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "31",
+   "nameEN": "Blueberry",
+   "nameNL": "Bosbes",
+   "hex": "#50518D",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "32",
+   "nameEN": "Blueberry Dark",
+   "nameNL": "Donker bosbes",
+   "hex": "#4D2E8A",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "33",
+   "nameEN": "Fuschia",
+   "nameNL": "Fuchsia",
+   "hex": "#9C599E",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "34",
+   "nameEN": "Fuschia Dark",
+   "nameNL": "Donker fuchsia",
+   "hex": "#7D3064",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "35",
+   "nameEN": "Fuschia Very Dark",
+   "nameNL": "Zeer donker fuchsia",
+   "hex": "#46052D",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "150",
+   "nameEN": "Dusty Rose Ultra Very Dark",
+   "nameNL": "Ultradonker oudroze",
+   "hex": "#AB0249",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "151",
+   "nameEN": "Dusty Rose Very Light",
+   "nameNL": "Zeer licht oudroze",
+   "hex": "#F0CED4",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "152",
+   "nameEN": "Shell Pink Medium Light",
+   "nameNL": "Middellicht schelproze",
+   "hex": "#E2A099",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "153",
+   "nameEN": "Violet Very Light",
+   "nameNL": "Zeer licht violet",
+   "hex": "#E6CCD9",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "154",
+   "nameEN": "Grape Very Dark",
+   "nameNL": "Zeer donker druif",
+   "hex": "#572433",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "155",
+   "nameEN": "Blue Violet Medium Dark",
+   "nameNL": "Middeldonker blauwviolet",
+   "hex": "#9891B6",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "156",
+   "nameEN": "Blue Violet Medium Light",
+   "nameNL": "Middellicht blauwviolet",
+   "hex": "#A3AED1",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "157",
+   "nameEN": "Cornflower Blue Very Light",
+   "nameNL": "Zeer licht korenbloemblauw",
+   "hex": "#BBC3D9",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "158",
+   "nameEN": "Cornflower Blue Medium Very Dark",
+   "nameNL": "Midden-zeer donker korenbloemblauw",
+   "hex": "#4C526E",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "159",
+   "nameEN": "Blue Gray Light",
+   "nameNL": "Licht blauwgrijs",
+   "hex": "#C7CAD7",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "160",
+   "nameEN": "Blue Gray Medium",
+   "nameNL": "Midden blauwgrijs",
+   "hex": "#999FB7",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "161",
+   "nameEN": "Blue Gray",
+   "nameNL": "Blauwgrijs",
+   "hex": "#7880A4",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "162",
+   "nameEN": "Blue Ultra Very Light",
+   "nameNL": "Ultralichtblauw",
+   "hex": "#DBECF5",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "163",
+   "nameEN": "Celadon Green Medium",
+   "nameNL": "Midden celadongroen",
+   "hex": "#4D8361",
+   "colourFamily": "green"
+  },
+  {
+   "id": "164",
+   "nameEN": "Forest Green Light",
+   "nameNL": "Licht bosgroen",
+   "hex": "#C8D8B8",
+   "colourFamily": "green"
+  },
+  {
+   "id": "165",
+   "nameEN": "Moss Green Very Light",
+   "nameNL": "Zeer licht mosgroen",
+   "hex": "#EFF4A4",
+   "colourFamily": "green"
+  },
+  {
+   "id": "166",
+   "nameEN": "Moss Green Medium Light",
+   "nameNL": "Middellicht mosgroen",
+   "hex": "#C0C840",
+   "colourFamily": "green"
+  },
+  {
+   "id": "167",
+   "nameEN": "Yellow Beige Very Dark",
+   "nameNL": "Zeer donker geelbeige",
+   "hex": "#A77C49",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "168",
+   "nameEN": "Pewter Very Light",
+   "nameNL": "Zeer licht peauter",
+   "hex": "#D1D1D1",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "169",
+   "nameEN": "Pewter Light",
+   "nameNL": "Licht peauter",
+   "hex": "#848484",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "208",
+   "nameEN": "Lavender Very Dark",
+   "nameNL": "Zeer donker lavendel",
+   "hex": "#835B8B",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "209",
+   "nameEN": "Lavender Dark",
+   "nameNL": "Donker lavendel",
+   "hex": "#A37BA7",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "210",
+   "nameEN": "Lavender Medium",
+   "nameNL": "Midden lavendel",
+   "hex": "#C39FC3",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "211",
+   "nameEN": "Lavender Light",
+   "nameNL": "Licht lavendel",
+   "hex": "#E3CBE3",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "221",
+   "nameEN": "Shell Pink Very Dark",
+   "nameNL": "Zeer donker schelproze",
+   "hex": "#883E43",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "223",
+   "nameEN": "Shell Pink Light",
+   "nameNL": "Licht schelproze",
+   "hex": "#CC847C",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "224",
+   "nameEN": "Shell Pink Very Light",
+   "nameNL": "Zeer licht schelproze",
+   "hex": "#EBB7AF",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "225",
+   "nameEN": "Shell Pink Ultra Very Light",
+   "nameNL": "Ultralicht schelproze",
+   "hex": "#FFDFD5",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "300",
+   "nameEN": "Mahogany Very Dark",
+   "nameNL": "Zeer donker mahonie",
+   "hex": "#6F2F00",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "301",
+   "nameEN": "Mahogany Medium",
+   "nameNL": "Midden mahonie",
+   "hex": "#B35F2B",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "304",
+   "nameEN": "Red Medium",
+   "nameNL": "Middenrood",
+   "hex": "#B71F33",
+   "colourFamily": "red"
+  },
+  {
+   "id": "307",
+   "nameEN": "Lemon",
+   "nameNL": "Citroengeel",
+   "hex": "#FDED54",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "309",
+   "nameEN": "Rose Dark",
+   "nameNL": "Donker rozenrood",
+   "hex": "#C12041",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "310",
+   "nameEN": "Black",
+   "nameNL": "Zwart",
+   "hex": "#000000",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "311",
+   "nameEN": "Wedgewood Ultra Very Dark",
+   "nameNL": "Ultradonker wedgwoodblauw",
+   "hex": "#1C5066",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "312",
+   "nameEN": "Baby Blue Very Dark",
+   "nameNL": "Zeer donker babyblauw",
+   "hex": "#35668B",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "315",
+   "nameEN": "Antique Mauve Medium Dark",
+   "nameNL": "Middeldonker antiek mauve",
+   "hex": "#814952",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "316",
+   "nameEN": "Antique Mauve Medium",
+   "nameNL": "Midden antiek mauve",
+   "hex": "#B7737F",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "317",
+   "nameEN": "Pewter Gray",
+   "nameNL": "Tingrijs",
+   "hex": "#6C6C6C",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "318",
+   "nameEN": "Steel Gray Light",
+   "nameNL": "Licht staalgrijs",
+   "hex": "#ABABAB",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "319",
+   "nameEN": "Pistachio Green Very Dark",
+   "nameNL": "Zeer donker pistachegroen",
+   "hex": "#205F2E",
+   "colourFamily": "green"
+  },
+  {
+   "id": "320",
+   "nameEN": "Pistachio Green Medium",
+   "nameNL": "Midden pistachegroen",
+   "hex": "#69885A",
+   "colourFamily": "green"
+  },
+  {
+   "id": "321",
+   "nameEN": "Red",
+   "nameNL": "Rood",
+   "hex": "#C72B3B",
+   "colourFamily": "red"
+  },
+  {
+   "id": "322",
+   "nameEN": "Baby Blue Dark",
+   "nameNL": "Donker babyblauw",
+   "hex": "#5A8FB8",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "326",
+   "nameEN": "Rose Very Dark",
+   "nameNL": "Zeer donker rozenrood",
+   "hex": "#B33B4B",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "327",
+   "nameEN": "Violet Dark",
+   "nameNL": "Donker violet",
+   "hex": "#633666",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "333",
+   "nameEN": "Blue Violet Very Dark",
+   "nameNL": "Zeer donker blauwviolet",
+   "hex": "#5C5478",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "334",
+   "nameEN": "Baby Blue Medium",
+   "nameNL": "Midden babyblauw",
+   "hex": "#739FC1",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "335",
+   "nameEN": "Rose",
+   "nameNL": "Rozenrood",
+   "hex": "#EE546E",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "336",
+   "nameEN": "Navy Blue",
+   "nameNL": "Marineblauw",
+   "hex": "#253B73",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "340",
+   "nameEN": "Blue Violet Medium",
+   "nameNL": "Midden blauwviolet",
+   "hex": "#ADA7C7",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "341",
+   "nameEN": "Blue Violet Light",
+   "nameNL": "Licht blauwviolet",
+   "hex": "#B7BFDD",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "347",
+   "nameEN": "Salmon Very Dark",
+   "nameNL": "Zeer donker zalm",
+   "hex": "#BF2D2D",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "349",
+   "nameEN": "Coral Dark",
+   "nameNL": "Donker koraal",
+   "hex": "#D21035",
+   "colourFamily": "red"
+  },
+  {
+   "id": "350",
+   "nameEN": "Coral Medium",
+   "nameNL": "Midden koraal",
+   "hex": "#E04848",
+   "colourFamily": "red"
+  },
+  {
+   "id": "351",
+   "nameEN": "Coral",
+   "nameNL": "Koraal",
+   "hex": "#E96A67",
+   "colourFamily": "red"
+  },
+  {
+   "id": "352",
+   "nameEN": "Coral Light",
+   "nameNL": "Licht koraal",
+   "hex": "#FD9C97",
+   "colourFamily": "red"
+  },
+  {
+   "id": "353",
+   "nameEN": "Peach",
+   "nameNL": "Perzik",
+   "hex": "#FED7CC",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "355",
+   "nameEN": "Terra Cotta Dark",
+   "nameNL": "Donker terracotta",
+   "hex": "#984436",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "356",
+   "nameEN": "Terra Cotta Medium",
+   "nameNL": "Midden terracotta",
+   "hex": "#C56A5B",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "367",
+   "nameEN": "Pistachio Green Dark",
+   "nameNL": "Donker pistachegroen",
+   "hex": "#617A52",
+   "colourFamily": "green"
+  },
+  {
+   "id": "368",
+   "nameEN": "Pistachio Green Light",
+   "nameNL": "Licht pistachegroen",
+   "hex": "#A6C298",
+   "colourFamily": "green"
+  },
+  {
+   "id": "369",
+   "nameEN": "Pistachio Green Very Light",
+   "nameNL": "Zeer licht pistachegroen",
+   "hex": "#D7EDCC",
+   "colourFamily": "green"
+  },
+  {
+   "id": "370",
+   "nameEN": "Mustard Medium",
+   "nameNL": "Midden mosterd",
+   "hex": "#B89D64",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "371",
+   "nameEN": "Mustard",
+   "nameNL": "Mosterd",
+   "hex": "#BFA671",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "372",
+   "nameEN": "Mustard Light",
+   "nameNL": "Licht mosterd",
+   "hex": "#CCB784",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "400",
+   "nameEN": "Mahogany Dark",
+   "nameNL": "Donker mahonie",
+   "hex": "#8F430F",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "402",
+   "nameEN": "Mahogany Very Light",
+   "nameNL": "Zeer licht mahonie",
+   "hex": "#F7A777",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "407",
+   "nameEN": "Desert Sand Medium",
+   "nameNL": "Midden woestijnzand",
+   "hex": "#BB8161",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "413",
+   "nameEN": "Pewter Gray Dark",
+   "nameNL": "Donker tingrijs",
+   "hex": "#565656",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "414",
+   "nameEN": "Steel Gray Dark",
+   "nameNL": "Donker staalgrijs",
+   "hex": "#8C8C8C",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "415",
+   "nameEN": "Pearl Gray",
+   "nameNL": "Parelgrijs",
+   "hex": "#D3D3D6",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "420",
+   "nameEN": "Hazelnut Brown Dark",
+   "nameNL": "Donker hazelnootbruin",
+   "hex": "#A07042",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "422",
+   "nameEN": "Hazelnut Brown Light",
+   "nameNL": "Licht hazelnootbruin",
+   "hex": "#C69F7B",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "433",
+   "nameEN": "Brown Medium",
+   "nameNL": "Middenbruin",
+   "hex": "#7A451F",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "434",
+   "nameEN": "Brown Light",
+   "nameNL": "Lichtbruin",
+   "hex": "#985E33",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "435",
+   "nameEN": "Brown Very Light",
+   "nameNL": "Zeer lichtbruin",
+   "hex": "#B87748",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "436",
+   "nameEN": "Tan",
+   "nameNL": "Zandbruin",
+   "hex": "#CB9051",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "437",
+   "nameEN": "Tan Light",
+   "nameNL": "Licht zandbruin",
+   "hex": "#E4BB8E",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "444",
+   "nameEN": "Lemon Dark",
+   "nameNL": "Donker citroengeel",
+   "hex": "#FFD600",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "445",
+   "nameEN": "Lemon Light",
+   "nameNL": "Licht citroengeel",
+   "hex": "#FFFB8B",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "451",
+   "nameEN": "Shell Gray Dark",
+   "nameNL": "Donker schelpgrijs",
+   "hex": "#917B73",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "452",
+   "nameEN": "Shell Gray Medium",
+   "nameNL": "Midden schelpgrijs",
+   "hex": "#C0B3AE",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "453",
+   "nameEN": "Shell Gray Light",
+   "nameNL": "Licht schelpgrijs",
+   "hex": "#D7CECB",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "469",
+   "nameEN": "Avocado Green",
+   "nameNL": "Avocadogroen",
+   "hex": "#72843C",
+   "colourFamily": "green"
+  },
+  {
+   "id": "470",
+   "nameEN": "Avocado Green Light",
+   "nameNL": "Licht avocadogroen",
+   "hex": "#94AB4F",
+   "colourFamily": "green"
+  },
+  {
+   "id": "471",
+   "nameEN": "Avocado Green Very Light",
+   "nameNL": "Zeer licht avocadogroen",
+   "hex": "#AEBF79",
+   "colourFamily": "green"
+  },
+  {
+   "id": "472",
+   "nameEN": "Avocado Green Ultra Light",
+   "nameNL": "Extra licht avocadogroen",
+   "hex": "#D8E498",
+   "colourFamily": "green"
+  },
+  {
+   "id": "498",
+   "nameEN": "Red Dark",
+   "nameNL": "Donkerrood",
+   "hex": "#A7132B",
+   "colourFamily": "red"
+  },
+  {
+   "id": "500",
+   "nameEN": "Blue Green Very Dark",
+   "nameNL": "Zeer donker blauwgroen",
+   "hex": "#044D33",
+   "colourFamily": "green"
+  },
+  {
+   "id": "501",
+   "nameEN": "Blue Green Dark",
+   "nameNL": "Donker blauwgroen",
+   "hex": "#396F52",
+   "colourFamily": "green"
+  },
+  {
+   "id": "502",
+   "nameEN": "Blue Green",
+   "nameNL": "Blauwgroen",
+   "hex": "#5B9071",
+   "colourFamily": "green"
+  },
+  {
+   "id": "503",
+   "nameEN": "Blue Green Medium",
+   "nameNL": "Midden blauwgroen",
+   "hex": "#7BAC94",
+   "colourFamily": "green"
+  },
+  {
+   "id": "504",
+   "nameEN": "Blue Green Very Light",
+   "nameNL": "Zeer licht blauwgroen",
+   "hex": "#C4DECC",
+   "colourFamily": "green"
+  },
+  {
+   "id": "505",
+   "nameEN": "Jade Green",
+   "nameNL": "Jadegroen",
+   "hex": "#338362",
+   "colourFamily": "green"
+  },
+  {
+   "id": "517",
+   "nameEN": "Wedgewood Dark",
+   "nameNL": "Donker wedgwoodblauw",
+   "hex": "#3B768F",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "518",
+   "nameEN": "Wedgewood Light",
+   "nameNL": "Licht wedgwoodblauw",
+   "hex": "#4F93A7",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "519",
+   "nameEN": "Sky Blue",
+   "nameNL": "Hemelsblauw",
+   "hex": "#7EB1C8",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "520",
+   "nameEN": "Fern Green Dark",
+   "nameNL": "Donker varengroen",
+   "hex": "#666D4F",
+   "colourFamily": "green"
+  },
+  {
+   "id": "522",
+   "nameEN": "Fern Green",
+   "nameNL": "Varengroen",
+   "hex": "#969E7E",
+   "colourFamily": "green"
+  },
+  {
+   "id": "523",
+   "nameEN": "Fern Green Light",
+   "nameNL": "Licht varengroen",
+   "hex": "#ABB197",
+   "colourFamily": "green"
+  },
+  {
+   "id": "524",
+   "nameEN": "Fern Green Very Light",
+   "nameNL": "Zeer licht varengroen",
+   "hex": "#C4CDAC",
+   "colourFamily": "green"
+  },
+  {
+   "id": "535",
+   "nameEN": "Ash Gray Very Light",
+   "nameNL": "Zeer licht asgrijs",
+   "hex": "#636458",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "543",
+   "nameEN": "Beige Brown Ultra Very Light",
+   "nameNL": "Ultralicht beigebruin",
+   "hex": "#F2E3CE",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "550",
+   "nameEN": "Violet Very Dark",
+   "nameNL": "Zeer donker violet",
+   "hex": "#5C184E",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "552",
+   "nameEN": "Violet Medium",
+   "nameNL": "Midden violet",
+   "hex": "#803A6B",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "553",
+   "nameEN": "Violet",
+   "nameNL": "Violet",
+   "hex": "#A3638B",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "554",
+   "nameEN": "Violet Light",
+   "nameNL": "Licht violet",
+   "hex": "#DBB3CB",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "561",
+   "nameEN": "Celadon Green Very Dark",
+   "nameNL": "Zeer donker celadongroen",
+   "hex": "#2C6A45",
+   "colourFamily": "green"
+  },
+  {
+   "id": "562",
+   "nameEN": "Jade Medium",
+   "nameNL": "Midden jade",
+   "hex": "#53976A",
+   "colourFamily": "green"
+  },
+  {
+   "id": "563",
+   "nameEN": "Jade Light",
+   "nameNL": "Licht jade",
+   "hex": "#8FC098",
+   "colourFamily": "green"
+  },
+  {
+   "id": "564",
+   "nameEN": "Jade Very Light",
+   "nameNL": "Zeer licht jade",
+   "hex": "#A7CDAF",
+   "colourFamily": "green"
+  },
+  {
+   "id": "580",
+   "nameEN": "Moss Green Dark",
+   "nameNL": "Donker mosgroen",
+   "hex": "#888D33",
+   "colourFamily": "green"
+  },
+  {
+   "id": "581",
+   "nameEN": "Moss Green",
+   "nameNL": "Mosgroen",
+   "hex": "#A7AE38",
+   "colourFamily": "green"
+  },
+  {
+   "id": "597",
+   "nameEN": "Turquoise",
+   "nameNL": "Turkoois",
+   "hex": "#5BA3B3",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "598",
+   "nameEN": "Turquoise Light",
+   "nameNL": "Licht turkoois",
+   "hex": "#90C3CC",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "600",
+   "nameEN": "Cranberry Very Dark",
+   "nameNL": "Zeer donker cranberry",
+   "hex": "#CD2F63",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "601",
+   "nameEN": "Cranberry Dark",
+   "nameNL": "Donker cranberry",
+   "hex": "#D1286A",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "602",
+   "nameEN": "Cranberry Medium",
+   "nameNL": "Midden cranberry",
+   "hex": "#E24874",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "603",
+   "nameEN": "Cranberry",
+   "nameNL": "Cranberry",
+   "hex": "#FFA4BE",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "604",
+   "nameEN": "Cranberry Light",
+   "nameNL": "Licht cranberry",
+   "hex": "#FFB0BE",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "605",
+   "nameEN": "Cranberry Very Light",
+   "nameNL": "Zeer licht cranberry",
+   "hex": "#FFC0CD",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "606",
+   "nameEN": "Orange Red Bright",
+   "nameNL": "Helder oranjerood",
+   "hex": "#FA3203",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "608",
+   "nameEN": "Burnt Orange Bright",
+   "nameNL": "Helder gebrand oranje",
+   "hex": "#FD5D35",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "610",
+   "nameEN": "Drab Brown Dark",
+   "nameNL": "Donker vaalbruin",
+   "hex": "#796047",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "611",
+   "nameEN": "Drab Brown",
+   "nameNL": "Vaalbruin",
+   "hex": "#967656",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "612",
+   "nameEN": "Drab Brown Light",
+   "nameNL": "Licht vaalbruin",
+   "hex": "#BC9A78",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "613",
+   "nameEN": "Drab Brown Very Light",
+   "nameNL": "Zeer licht vaalbruin",
+   "hex": "#DCC4AA",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "632",
+   "nameEN": "Desert Sand Ultra Very Dark",
+   "nameNL": "Ultradonker woestijnzand",
+   "hex": "#875539",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "640",
+   "nameEN": "Beige Gray Very Dark",
+   "nameNL": "Zeer donker beigegrijs",
+   "hex": "#857B61",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "642",
+   "nameEN": "Beige Gray Dark",
+   "nameNL": "Donker beigegrijs",
+   "hex": "#A49878",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "644",
+   "nameEN": "Beige Gray Medium",
+   "nameNL": "Midden beigegrijs",
+   "hex": "#DDD8CB",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "645",
+   "nameEN": "Beaver Gray Very Dark",
+   "nameNL": "Zeer donker bevergrijs",
+   "hex": "#6E655C",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "646",
+   "nameEN": "Beaver Gray Dark",
+   "nameNL": "Donker bevergrijs",
+   "hex": "#877D73",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "647",
+   "nameEN": "Beaver Gray Medium",
+   "nameNL": "Midden bevergrijs",
+   "hex": "#B0A69C",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "648",
+   "nameEN": "Beaver Gray Light",
+   "nameNL": "Licht bevergrijs",
+   "hex": "#BCB4AC",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "666",
+   "nameEN": "Bright Red",
+   "nameNL": "Helderrood",
+   "hex": "#E31D42",
+   "colourFamily": "red"
+  },
+  {
+   "id": "676",
+   "nameEN": "Old Gold Light",
+   "nameNL": "Licht oudgoud",
+   "hex": "#E5CE97",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "677",
+   "nameEN": "Old Gold Very Light",
+   "nameNL": "Zeer licht oudgoud",
+   "hex": "#F5ECCB",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "680",
+   "nameEN": "Old Gold Dark",
+   "nameNL": "Donker oudgoud",
+   "hex": "#BC8D0E",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "699",
+   "nameEN": "Green",
+   "nameNL": "Groen",
+   "hex": "#056517",
+   "colourFamily": "green"
+  },
+  {
+   "id": "700",
+   "nameEN": "Green Bright",
+   "nameNL": "Heldergroen",
+   "hex": "#07731B",
+   "colourFamily": "green"
+  },
+  {
+   "id": "701",
+   "nameEN": "Green Light",
+   "nameNL": "Lichtgroen",
+   "hex": "#3F8F29",
+   "colourFamily": "green"
+  },
+  {
+   "id": "702",
+   "nameEN": "Kelly Green",
+   "nameNL": "Kellygroen",
+   "hex": "#47A72F",
+   "colourFamily": "green"
+  },
+  {
+   "id": "703",
+   "nameEN": "Chartreuse",
+   "nameNL": "Chartreuse",
+   "hex": "#7BB547",
+   "colourFamily": "green"
+  },
+  {
+   "id": "704",
+   "nameEN": "Chartreuse Bright",
+   "nameNL": "Helder chartreuse",
+   "hex": "#9ECF34",
+   "colourFamily": "green"
+  },
+  {
+   "id": "712",
+   "nameEN": "Cream",
+   "nameNL": "Crème",
+   "hex": "#FFFBEF",
+   "colourFamily": "white-cream"
+  },
+  {
+   "id": "718",
+   "nameEN": "Plum",
+   "nameNL": "Pruim",
+   "hex": "#9C2462",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "720",
+   "nameEN": "Orange Spice Dark",
+   "nameNL": "Donker oranjekruid",
+   "hex": "#E55C1F",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "721",
+   "nameEN": "Orange Spice Medium",
+   "nameNL": "Midden oranjekruid",
+   "hex": "#F27842",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "722",
+   "nameEN": "Orange Spice Light",
+   "nameNL": "Licht oranjekruid",
+   "hex": "#F7976F",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "725",
+   "nameEN": "Topaz Medium Light",
+   "nameNL": "Middellicht topaas",
+   "hex": "#FFC840",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "726",
+   "nameEN": "Topaz Light",
+   "nameNL": "Licht topaas",
+   "hex": "#FDD755",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "727",
+   "nameEN": "Topaz Very Light",
+   "nameNL": "Zeer licht topaas",
+   "hex": "#FFF1AF",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "728",
+   "nameEN": "Topaz",
+   "nameNL": "Topaas",
+   "hex": "#E4B468",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "729",
+   "nameEN": "Old Gold Medium",
+   "nameNL": "Midden oudgoud",
+   "hex": "#D0A53E",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "730",
+   "nameEN": "Olive Green Very Dark",
+   "nameNL": "Zeer donker olijfgroen",
+   "hex": "#827B30",
+   "colourFamily": "green"
+  },
+  {
+   "id": "731",
+   "nameEN": "Olive Green Dark",
+   "nameNL": "Donker olijfgroen",
+   "hex": "#938B37",
+   "colourFamily": "green"
+  },
+  {
+   "id": "732",
+   "nameEN": "Olive Green",
+   "nameNL": "Olijfgroen",
+   "hex": "#948C36",
+   "colourFamily": "green"
+  },
+  {
+   "id": "733",
+   "nameEN": "Olive Green Medium",
+   "nameNL": "Midden olijfgroen",
+   "hex": "#BCB34C",
+   "colourFamily": "green"
+  },
+  {
+   "id": "734",
+   "nameEN": "Olive Green Light",
+   "nameNL": "Licht olijfgroen",
+   "hex": "#C7C077",
+   "colourFamily": "green"
+  },
+  {
+   "id": "738",
+   "nameEN": "Tan Very Light",
+   "nameNL": "Zeer licht zandbruin",
+   "hex": "#ECCC9E",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "739",
+   "nameEN": "Tan Ultra Very Light",
+   "nameNL": "Ultralicht zandbruin",
+   "hex": "#F8E4C8",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "740",
+   "nameEN": "Tangerine",
+   "nameNL": "Mandarijn",
+   "hex": "#FF8B00",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "741",
+   "nameEN": "Tangerine Medium",
+   "nameNL": "Midden mandarijn",
+   "hex": "#FFA32B",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "742",
+   "nameEN": "Tangerine Light",
+   "nameNL": "Licht mandarijn",
+   "hex": "#FFBF57",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "743",
+   "nameEN": "Yellow Medium",
+   "nameNL": "Middengeel",
+   "hex": "#FED376",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "744",
+   "nameEN": "Yellow Pale",
+   "nameNL": "Bleekgeel",
+   "hex": "#FFE793",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "745",
+   "nameEN": "Yellow Pale Light",
+   "nameNL": "Licht bleekgeel",
+   "hex": "#FFE9AD",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "746",
+   "nameEN": "Off White",
+   "nameNL": "Gebroken wit",
+   "hex": "#FCFCEE",
+   "colourFamily": "white-cream"
+  },
+  {
+   "id": "747",
+   "nameEN": "Peacock Blue Very Light",
+   "nameNL": "Zeer licht pauwblauw",
+   "hex": "#E5FCFD",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "754",
+   "nameEN": "Peach Light",
+   "nameNL": "Licht perzik",
+   "hex": "#F7CBBF",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "758",
+   "nameEN": "Terra Cotta Very Light",
+   "nameNL": "Zeer licht terracotta",
+   "hex": "#EEAA9B",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "760",
+   "nameEN": "Salmon",
+   "nameNL": "Zalm",
+   "hex": "#F5ADAD",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "761",
+   "nameEN": "Salmon Light",
+   "nameNL": "Licht zalm",
+   "hex": "#FFC9C9",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "762",
+   "nameEN": "Pearl Gray Very Light",
+   "nameNL": "Zeer licht parelgrijs",
+   "hex": "#ECECEC",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "772",
+   "nameEN": "Yellow Green Very Light",
+   "nameNL": "Zeer licht geelgroen",
+   "hex": "#E4ECD4",
+   "colourFamily": "green"
+  },
+  {
+   "id": "775",
+   "nameEN": "Baby Blue Very Light",
+   "nameNL": "Zeer licht babyblauw",
+   "hex": "#D9EBF1",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "776",
+   "nameEN": "Pink Medium",
+   "nameNL": "Middenroze",
+   "hex": "#FCB0B9",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "777",
+   "nameEN": "Raspberry Very Dark",
+   "nameNL": "Zeer donker framboos",
+   "hex": "#913546",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "778",
+   "nameEN": "Antique Mauve Very Light",
+   "nameNL": "Zeer licht antiek mauve",
+   "hex": "#DFB3BB",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "779",
+   "nameEN": "Cocoa Dark",
+   "nameNL": "Donker cacao",
+   "hex": "#624B45",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "780",
+   "nameEN": "Topaz Ultra Very Dark",
+   "nameNL": "Ultradonker topaas",
+   "hex": "#94631A",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "781",
+   "nameEN": "Topaz Very Dark",
+   "nameNL": "Zeer donker topaas",
+   "hex": "#A26D20",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "782",
+   "nameEN": "Topaz Dark",
+   "nameNL": "Donker topaas",
+   "hex": "#AE7720",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "783",
+   "nameEN": "Topaz Medium",
+   "nameNL": "Midden topaas",
+   "hex": "#CE9124",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "791",
+   "nameEN": "Cornflower Blue Very Dark",
+   "nameNL": "Zeer donker korenbloemblauw",
+   "hex": "#464563",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "792",
+   "nameEN": "Cornflower Blue Dark",
+   "nameNL": "Donker korenbloemblauw",
+   "hex": "#555B7B",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "793",
+   "nameEN": "Cornflower Blue Medium",
+   "nameNL": "Midden korenbloemblauw",
+   "hex": "#707DA2",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "794",
+   "nameEN": "Cornflower Blue Light",
+   "nameNL": "Licht korenbloemblauw",
+   "hex": "#8F9CC1",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "796",
+   "nameEN": "Royal Blue Dark",
+   "nameNL": "Donker koningsblauw",
+   "hex": "#11416D",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "797",
+   "nameEN": "Royal Blue",
+   "nameNL": "Koningsblauw",
+   "hex": "#13477D",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "798",
+   "nameEN": "Delft Blue Dark",
+   "nameNL": "Donker delftsblauw",
+   "hex": "#466A8E",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "799",
+   "nameEN": "Delft Blue Medium",
+   "nameNL": "Midden delftsblauw",
+   "hex": "#748EB6",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "800",
+   "nameEN": "Delft Blue Pale",
+   "nameNL": "Bleek delftsblauw",
+   "hex": "#C0CCDE",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "801",
+   "nameEN": "Coffee Brown Dark",
+   "nameNL": "Donker koffiebruin",
+   "hex": "#653919",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "803",
+   "nameEN": "Baby Blue Ultra Very Dark",
+   "nameNL": "Ultradonker babyblauw",
+   "hex": "#2C597C",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "806",
+   "nameEN": "Peacock Blue Dark",
+   "nameNL": "Donker pauwblauw",
+   "hex": "#3D95A5",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "807",
+   "nameEN": "Peacock Blue",
+   "nameNL": "Pauwblauw",
+   "hex": "#64ABBA",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "809",
+   "nameEN": "Delft Blue",
+   "nameNL": "Delftsblauw",
+   "hex": "#94A8C6",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "813",
+   "nameEN": "Blue Light",
+   "nameNL": "Lichtblauw",
+   "hex": "#A1C2D7",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "814",
+   "nameEN": "Garnet Dark",
+   "nameNL": "Donker granaatrood",
+   "hex": "#7B001B",
+   "colourFamily": "red"
+  },
+  {
+   "id": "815",
+   "nameEN": "Garnet Medium",
+   "nameNL": "Midden granaatrood",
+   "hex": "#87071F",
+   "colourFamily": "red"
+  },
+  {
+   "id": "816",
+   "nameEN": "Garnet",
+   "nameNL": "Granaatrood",
+   "hex": "#970B23",
+   "colourFamily": "red"
+  },
+  {
+   "id": "817",
+   "nameEN": "Coral Red Very Dark",
+   "nameNL": "Zeer donker koraalrood",
+   "hex": "#BB051F",
+   "colourFamily": "red"
+  },
+  {
+   "id": "818",
+   "nameEN": "Baby Pink",
+   "nameNL": "Babyroze",
+   "hex": "#FFDFD9",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "819",
+   "nameEN": "Baby Pink Light",
+   "nameNL": "Licht babyroze",
+   "hex": "#FFEEEB",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "820",
+   "nameEN": "Royal Blue Very Dark",
+   "nameNL": "Zeer donker koningsblauw",
+   "hex": "#0E365C",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "822",
+   "nameEN": "Beige Gray Light",
+   "nameNL": "Licht beigegrijs",
+   "hex": "#E7E2D3",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "823",
+   "nameEN": "Navy Blue Dark",
+   "nameNL": "Donker marineblauw",
+   "hex": "#213063",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "824",
+   "nameEN": "Blue Very Dark",
+   "nameNL": "Zeer donkerblauw",
+   "hex": "#396987",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "825",
+   "nameEN": "Blue Dark",
+   "nameNL": "Donkerblauw",
+   "hex": "#4781A5",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "826",
+   "nameEN": "Blue Medium",
+   "nameNL": "Middenblauw",
+   "hex": "#6B9EBF",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "827",
+   "nameEN": "Blue Very Light",
+   "nameNL": "Zeer lichtblauw",
+   "hex": "#BDDDED",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "828",
+   "nameEN": "Sky Blue Very Light",
+   "nameNL": "Zeer licht hemelsblauw",
+   "hex": "#C5E8ED",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "829",
+   "nameEN": "Golden Olive Very Dark",
+   "nameNL": "Zeer donker goudolijf",
+   "hex": "#7E6B42",
+   "colourFamily": "green"
+  },
+  {
+   "id": "830",
+   "nameEN": "Golden Olive Dark",
+   "nameNL": "Donker goudolijf",
+   "hex": "#8D784B",
+   "colourFamily": "green"
+  },
+  {
+   "id": "831",
+   "nameEN": "Golden Olive Medium",
+   "nameNL": "Midden goudolijf",
+   "hex": "#AA8F56",
+   "colourFamily": "green"
+  },
+  {
+   "id": "832",
+   "nameEN": "Golden Olive",
+   "nameNL": "Goudolijf",
+   "hex": "#BD9B51",
+   "colourFamily": "green"
+  },
+  {
+   "id": "833",
+   "nameEN": "Golden Olive Light",
+   "nameNL": "Licht goudolijf",
+   "hex": "#C8AB6C",
+   "colourFamily": "green"
+  },
+  {
+   "id": "834",
+   "nameEN": "Golden Olive Very Light",
+   "nameNL": "Zeer licht goudolijf",
+   "hex": "#DBBE7F",
+   "colourFamily": "green"
+  },
+  {
+   "id": "838",
+   "nameEN": "Beige Brown Very Dark",
+   "nameNL": "Zeer donker beigebruin",
+   "hex": "#594937",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "839",
+   "nameEN": "Beige Brown Dark",
+   "nameNL": "Donker beigebruin",
+   "hex": "#675541",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "840",
+   "nameEN": "Beige Brown Medium",
+   "nameNL": "Midden beigebruin",
+   "hex": "#9A7C5C",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "841",
+   "nameEN": "Beige Brown Light",
+   "nameNL": "Licht beigebruin",
+   "hex": "#B69B7E",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "842",
+   "nameEN": "Beige Brown Very Light",
+   "nameNL": "Zeer licht beigebruin",
+   "hex": "#D1BAA1",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "844",
+   "nameEN": "Beaver Gray Ultra Dark",
+   "nameNL": "Extra donker bevergrijs",
+   "hex": "#484848",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "869",
+   "nameEN": "Hazelnut Brown Very Dark",
+   "nameNL": "Zeer donker hazelnootbruin",
+   "hex": "#835E39",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "890",
+   "nameEN": "Pistachio Green Ultra Very Dark",
+   "nameNL": "Ultradonker pistachegroen",
+   "hex": "#174923",
+   "colourFamily": "green"
+  },
+  {
+   "id": "891",
+   "nameEN": "Carnation Dark",
+   "nameNL": "Donker anjer",
+   "hex": "#FF5773",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "892",
+   "nameEN": "Carnation Medium",
+   "nameNL": "Midden anjer",
+   "hex": "#FF798C",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "893",
+   "nameEN": "Carnation Light",
+   "nameNL": "Licht anjer",
+   "hex": "#FC90A2",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "894",
+   "nameEN": "Carnation Very Light",
+   "nameNL": "Zeer licht anjer",
+   "hex": "#FFB2BB",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "895",
+   "nameEN": "Hunter Green Very Dark",
+   "nameNL": "Zeer donker jagersgroen",
+   "hex": "#1B5300",
+   "colourFamily": "green"
+  },
+  {
+   "id": "898",
+   "nameEN": "Coffee Brown Very Dark",
+   "nameNL": "Zeer donker koffiebruin",
+   "hex": "#492A13",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "899",
+   "nameEN": "Rose Medium",
+   "nameNL": "Midden rozenrood",
+   "hex": "#F27688",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "900",
+   "nameEN": "Burnt Orange Dark",
+   "nameNL": "Donker gebrand oranje",
+   "hex": "#D15807",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "902",
+   "nameEN": "Garnet Very Dark",
+   "nameNL": "Zeer donker granaatrood",
+   "hex": "#822637",
+   "colourFamily": "red"
+  },
+  {
+   "id": "904",
+   "nameEN": "Parrot Green Very Dark",
+   "nameNL": "Zeer donker papegaaiengroen",
+   "hex": "#557822",
+   "colourFamily": "green"
+  },
+  {
+   "id": "905",
+   "nameEN": "Parrot Green Dark",
+   "nameNL": "Donker papegaaiengroen",
+   "hex": "#628A28",
+   "colourFamily": "green"
+  },
+  {
+   "id": "906",
+   "nameEN": "Parrot Green Medium",
+   "nameNL": "Midden papegaaiengroen",
+   "hex": "#7FB335",
+   "colourFamily": "green"
+  },
+  {
+   "id": "907",
+   "nameEN": "Parrot Green Light",
+   "nameNL": "Licht papegaaiengroen",
+   "hex": "#C7E666",
+   "colourFamily": "green"
+  },
+  {
+   "id": "909",
+   "nameEN": "Emerald Green Very Dark",
+   "nameNL": "Zeer donker smaragdgroen",
+   "hex": "#156F49",
+   "colourFamily": "green"
+  },
+  {
+   "id": "910",
+   "nameEN": "Emerald Green Dark",
+   "nameNL": "Donker smaragdgroen",
+   "hex": "#187E56",
+   "colourFamily": "green"
+  },
+  {
+   "id": "911",
+   "nameEN": "Emerald Green Medium",
+   "nameNL": "Midden smaragdgroen",
+   "hex": "#189065",
+   "colourFamily": "green"
+  },
+  {
+   "id": "912",
+   "nameEN": "Emerald Green Light",
+   "nameNL": "Licht smaragdgroen",
+   "hex": "#1B9D6B",
+   "colourFamily": "green"
+  },
+  {
+   "id": "913",
+   "nameEN": "Nile Green Medium",
+   "nameNL": "Midden nijlgroen",
+   "hex": "#6DAB77",
+   "colourFamily": "green"
+  },
+  {
+   "id": "915",
+   "nameEN": "Plum Dark",
+   "nameNL": "Donker pruim",
+   "hex": "#820043",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "917",
+   "nameEN": "Plum Medium",
+   "nameNL": "Midden pruim",
+   "hex": "#9B1359",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "918",
+   "nameEN": "Red Copper Dark",
+   "nameNL": "Donker roodkoper",
+   "hex": "#82340A",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "919",
+   "nameEN": "Red Copper",
+   "nameNL": "Roodkoper",
+   "hex": "#A64510",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "920",
+   "nameEN": "Copper Medium",
+   "nameNL": "Midden koper",
+   "hex": "#AC5414",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "921",
+   "nameEN": "Copper",
+   "nameNL": "Koper",
+   "hex": "#C66218",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "922",
+   "nameEN": "Copper Light",
+   "nameNL": "Licht koper",
+   "hex": "#E27323",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "924",
+   "nameEN": "Gray Green Very Dark",
+   "nameNL": "Zeer donker grijsgroen",
+   "hex": "#566A6A",
+   "colourFamily": "green"
+  },
+  {
+   "id": "926",
+   "nameEN": "Gray Green Medium",
+   "nameNL": "Midden grijsgroen",
+   "hex": "#98AEAE",
+   "colourFamily": "green"
+  },
+  {
+   "id": "927",
+   "nameEN": "Gray Green Light",
+   "nameNL": "Licht grijsgroen",
+   "hex": "#BDCBCB",
+   "colourFamily": "green"
+  },
+  {
+   "id": "928",
+   "nameEN": "Gray Green Very Light",
+   "nameNL": "Zeer licht grijsgroen",
+   "hex": "#DDE3E3",
+   "colourFamily": "green"
+  },
+  {
+   "id": "930",
+   "nameEN": "Antique Blue Dark",
+   "nameNL": "Donker antiekblauw",
+   "hex": "#455C71",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "931",
+   "nameEN": "Antique Blue Medium",
+   "nameNL": "Midden antiekblauw",
+   "hex": "#6A859E",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "932",
+   "nameEN": "Antique Blue Light",
+   "nameNL": "Licht antiekblauw",
+   "hex": "#A2B5C6",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "934",
+   "nameEN": "Avocado Green Black",
+   "nameNL": "Zwart avocadogroen",
+   "hex": "#313919",
+   "colourFamily": "green"
+  },
+  {
+   "id": "935",
+   "nameEN": "Avocado Green Dark",
+   "nameNL": "Donker avocadogroen",
+   "hex": "#424D21",
+   "colourFamily": "green"
+  },
+  {
+   "id": "936",
+   "nameEN": "Avocado Green Very Dark",
+   "nameNL": "Zeer donker avocadogroen",
+   "hex": "#4C5826",
+   "colourFamily": "green"
+  },
+  {
+   "id": "937",
+   "nameEN": "Avocado Green Medium",
+   "nameNL": "Midden avocadogroen",
+   "hex": "#627133",
+   "colourFamily": "green"
+  },
+  {
+   "id": "938",
+   "nameEN": "Coffee Brown Ultra Dark",
+   "nameNL": "Extra donker koffiebruin",
+   "hex": "#361F0E",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "939",
+   "nameEN": "Navy Blue Very Dark",
+   "nameNL": "Zeer donker marineblauw",
+   "hex": "#1B2853",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "943",
+   "nameEN": "Green Bright Medium",
+   "nameNL": "Midden heldergroen",
+   "hex": "#3D9384",
+   "colourFamily": "green"
+  },
+  {
+   "id": "945",
+   "nameEN": "Tawny",
+   "nameNL": "Taankleurig",
+   "hex": "#FBD5BB",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "946",
+   "nameEN": "Burnt Orange Medium",
+   "nameNL": "Midden gebrand oranje",
+   "hex": "#EB6307",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "947",
+   "nameEN": "Burnt Orange",
+   "nameNL": "Gebrand oranje",
+   "hex": "#FF7B4D",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "948",
+   "nameEN": "Peach Very Light",
+   "nameNL": "Zeer licht perzik",
+   "hex": "#FEE7DA",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "950",
+   "nameEN": "Desert Sand Light",
+   "nameNL": "Licht woestijnzand",
+   "hex": "#EED3C4",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "951",
+   "nameEN": "Tawny Light",
+   "nameNL": "Licht taankleurig",
+   "hex": "#FFE2CF",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "954",
+   "nameEN": "Nile Green",
+   "nameNL": "Nijlgroen",
+   "hex": "#88BA91",
+   "colourFamily": "green"
+  },
+  {
+   "id": "955",
+   "nameEN": "Nile Green Light",
+   "nameNL": "Licht nijlgroen",
+   "hex": "#A2D6AD",
+   "colourFamily": "green"
+  },
+  {
+   "id": "956",
+   "nameEN": "Geranium",
+   "nameNL": "Geranium",
+   "hex": "#FF9191",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "957",
+   "nameEN": "Geranium Pale",
+   "nameNL": "Bleek geranium",
+   "hex": "#FDB5B5",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "958",
+   "nameEN": "Sea Green Dark",
+   "nameNL": "Donker zeegroen",
+   "hex": "#3EB6A1",
+   "colourFamily": "green"
+  },
+  {
+   "id": "959",
+   "nameEN": "Sea Green Medium",
+   "nameNL": "Midden zeegroen",
+   "hex": "#59C7B4",
+   "colourFamily": "green"
+  },
+  {
+   "id": "961",
+   "nameEN": "Dusty Rose Dark",
+   "nameNL": "Donker oudroze",
+   "hex": "#CF7373",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "962",
+   "nameEN": "Dusty Rose Medium",
+   "nameNL": "Midden oudroze",
+   "hex": "#E68A8A",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "963",
+   "nameEN": "Dusty Rose Ultra Very Light",
+   "nameNL": "Ultralicht oudroze",
+   "hex": "#FFD7D7",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "964",
+   "nameEN": "Sea Green Light",
+   "nameNL": "Licht zeegroen",
+   "hex": "#A9E2D8",
+   "colourFamily": "green"
+  },
+  {
+   "id": "966",
+   "nameEN": "Jade Ultra Very Light",
+   "nameNL": "Ultralicht jade",
+   "hex": "#B9D7C0",
+   "colourFamily": "green"
+  },
+  {
+   "id": "967",
+   "nameEN": "Apricot Very Light",
+   "nameNL": "Zeer licht abrikoos",
+   "hex": "#FFDED5",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "970",
+   "nameEN": "Pumpkin Light",
+   "nameNL": "Licht pompoen",
+   "hex": "#F78B13",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "971",
+   "nameEN": "Pumpkin",
+   "nameNL": "Pompoen",
+   "hex": "#F67F00",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "972",
+   "nameEN": "Canary Deep",
+   "nameNL": "Diep kanariegeel",
+   "hex": "#FFB515",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "973",
+   "nameEN": "Canary Bright",
+   "nameNL": "Helder kanariegeel",
+   "hex": "#FFE300",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "975",
+   "nameEN": "Golden Brown Dark",
+   "nameNL": "Donker goudbruin",
+   "hex": "#914F12",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "976",
+   "nameEN": "Golden Brown Medium",
+   "nameNL": "Midden goudbruin",
+   "hex": "#C28142",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "977",
+   "nameEN": "Golden Brown Light",
+   "nameNL": "Licht goudbruin",
+   "hex": "#DC9C56",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "986",
+   "nameEN": "Forest Green Very Dark",
+   "nameNL": "Zeer donker bosgroen",
+   "hex": "#405230",
+   "colourFamily": "green"
+  },
+  {
+   "id": "987",
+   "nameEN": "Forest Green Dark",
+   "nameNL": "Donker bosgroen",
+   "hex": "#587141",
+   "colourFamily": "green"
+  },
+  {
+   "id": "988",
+   "nameEN": "Forest Green Medium",
+   "nameNL": "Midden bosgroen",
+   "hex": "#738B5B",
+   "colourFamily": "green"
+  },
+  {
+   "id": "989",
+   "nameEN": "Forest Green",
+   "nameNL": "Bosgroen",
+   "hex": "#8DA675",
+   "colourFamily": "green"
+  },
+  {
+   "id": "991",
+   "nameEN": "Aquamarine Dark",
+   "nameNL": "Donker aquamarijn",
+   "hex": "#477B6E",
+   "colourFamily": "green"
+  },
+  {
+   "id": "992",
+   "nameEN": "Aquamarine Light",
+   "nameNL": "Licht aquamarijn",
+   "hex": "#6FAE9F",
+   "colourFamily": "green"
+  },
+  {
+   "id": "993",
+   "nameEN": "Aquamarine Very Light",
+   "nameNL": "Zeer licht aquamarijn",
+   "hex": "#90C0B4",
+   "colourFamily": "green"
+  },
+  {
+   "id": "995",
+   "nameEN": "Electric Blue Dark",
+   "nameNL": "Donker elektrisch blauw",
+   "hex": "#2696B6",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "996",
+   "nameEN": "Electric Blue Medium",
+   "nameNL": "Midden elektrisch blauw",
+   "hex": "#30C2EC",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3011",
+   "nameEN": "Khaki Green Dark",
+   "nameNL": "Donker kakigroen",
+   "hex": "#898A58",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3012",
+   "nameEN": "Khaki Green Medium",
+   "nameNL": "Midden kakigroen",
+   "hex": "#A6A75D",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3013",
+   "nameEN": "Khaki Green Light",
+   "nameNL": "Licht kakigroen",
+   "hex": "#B9B982",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3021",
+   "nameEN": "Brown Gray Very Dark",
+   "nameNL": "Zeer donker bruingrijs",
+   "hex": "#4F4B41",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3022",
+   "nameEN": "Brown Gray Medium",
+   "nameNL": "Midden bruingrijs",
+   "hex": "#8E9078",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3023",
+   "nameEN": "Brown Gray Light",
+   "nameNL": "Licht bruingrijs",
+   "hex": "#B1AA97",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3024",
+   "nameEN": "Brown Gray Very Light",
+   "nameNL": "Zeer licht bruingrijs",
+   "hex": "#EBEAE7",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3031",
+   "nameEN": "Mocha Brown Very Dark",
+   "nameNL": "Zeer donker mokkabruin",
+   "hex": "#4B3C2A",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3032",
+   "nameEN": "Mocha Brown Medium",
+   "nameNL": "Midden mokkabruin",
+   "hex": "#B39F8B",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3033",
+   "nameEN": "Mocha Brown Very Light",
+   "nameNL": "Zeer licht mokkabruin",
+   "hex": "#E3D8CC",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3041",
+   "nameEN": "Antique Violet Medium",
+   "nameNL": "Midden antiekviolet",
+   "hex": "#956F7C",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3042",
+   "nameEN": "Antique Violet Light",
+   "nameNL": "Licht antiekviolet",
+   "hex": "#B79DA7",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3045",
+   "nameEN": "Yellow Beige Dark",
+   "nameNL": "Donker geelbeige",
+   "hex": "#BC966A",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3046",
+   "nameEN": "Yellow Beige Medium",
+   "nameNL": "Midden geelbeige",
+   "hex": "#D8BC9A",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3047",
+   "nameEN": "Yellow Beige Light",
+   "nameNL": "Licht geelbeige",
+   "hex": "#E7D6C1",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3051",
+   "nameEN": "Green Gray Dark",
+   "nameNL": "Donker groengrijs",
+   "hex": "#5F6648",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3052",
+   "nameEN": "Green Gray Medium",
+   "nameNL": "Midden groengrijs",
+   "hex": "#889268",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3053",
+   "nameEN": "Green Gray",
+   "nameNL": "Groengrijs",
+   "hex": "#9CA482",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3064",
+   "nameEN": "Desert Sand",
+   "nameNL": "Woestijnzand",
+   "hex": "#C48E70",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3072",
+   "nameEN": "Beaver Gray Very Light",
+   "nameNL": "Zeer licht bevergrijs",
+   "hex": "#E6E8E8",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3078",
+   "nameEN": "Golden Yellow Very Light",
+   "nameNL": "Zeer licht goudgeel",
+   "hex": "#FDF9CD",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3325",
+   "nameEN": "Baby Blue Light",
+   "nameNL": "Licht babyblauw",
+   "hex": "#B8D2E6",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3326",
+   "nameEN": "Rose Light",
+   "nameNL": "Licht rozenrood",
+   "hex": "#FBADB4",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3328",
+   "nameEN": "Salmon Dark",
+   "nameNL": "Donker zalm",
+   "hex": "#E36D6D",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3340",
+   "nameEN": "Apricot Medium",
+   "nameNL": "Midden abrikoos",
+   "hex": "#FF836F",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3341",
+   "nameEN": "Apricot",
+   "nameNL": "Abrikoos",
+   "hex": "#FCAB98",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3345",
+   "nameEN": "Hunter Green Dark",
+   "nameNL": "Donker jagersgroen",
+   "hex": "#1B5915",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3346",
+   "nameEN": "Hunter Green",
+   "nameNL": "Jagersgroen",
+   "hex": "#406A3A",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3347",
+   "nameEN": "Yellow Green Medium",
+   "nameNL": "Midden geelgroen",
+   "hex": "#71935C",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3348",
+   "nameEN": "Yellow Green Light",
+   "nameNL": "Licht geelgroen",
+   "hex": "#CCD9B1",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3350",
+   "nameEN": "Dusty Rose Ultra Dark",
+   "nameNL": "Extra donker oudroze",
+   "hex": "#BC4365",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3354",
+   "nameEN": "Dusty Rose Light",
+   "nameNL": "Licht oudroze",
+   "hex": "#E4A6AC",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3362",
+   "nameEN": "Pine Green Dark",
+   "nameNL": "Donker dennengroen",
+   "hex": "#5E6B47",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3363",
+   "nameEN": "Pine Green Medium",
+   "nameNL": "Midden dennengroen",
+   "hex": "#728256",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3364",
+   "nameEN": "Pine Green",
+   "nameNL": "Dennengroen",
+   "hex": "#83975F",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3371",
+   "nameEN": "Black Brown",
+   "nameNL": "Zwartbruin",
+   "hex": "#1E1108",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3607",
+   "nameEN": "Plum Light",
+   "nameNL": "Licht pruim",
+   "hex": "#C54989",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3608",
+   "nameEN": "Plum Very Light",
+   "nameNL": "Zeer licht pruim",
+   "hex": "#EA9CC4",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3609",
+   "nameEN": "Plum Ultra Light",
+   "nameNL": "Extra licht pruim",
+   "hex": "#F4AED5",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3685",
+   "nameEN": "Mauve Very Dark",
+   "nameNL": "Zeer donker mauve",
+   "hex": "#881531",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3687",
+   "nameEN": "Mauve",
+   "nameNL": "Mauve",
+   "hex": "#C96B70",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3688",
+   "nameEN": "Mauve Medium",
+   "nameNL": "Midden mauve",
+   "hex": "#E7A9AC",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3689",
+   "nameEN": "Mauve Light",
+   "nameNL": "Licht mauve",
+   "hex": "#FBBFC2",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3705",
+   "nameEN": "Melon Dark",
+   "nameNL": "Donker meloen",
+   "hex": "#FF7992",
+   "colourFamily": "red"
+  },
+  {
+   "id": "3706",
+   "nameEN": "Melon Medium",
+   "nameNL": "Midden meloen",
+   "hex": "#FFADBC",
+   "colourFamily": "red"
+  },
+  {
+   "id": "3708",
+   "nameEN": "Melon Light",
+   "nameNL": "Licht meloen",
+   "hex": "#FFCBD5",
+   "colourFamily": "red"
+  },
+  {
+   "id": "3712",
+   "nameEN": "Salmon Medium",
+   "nameNL": "Midden zalm",
+   "hex": "#F18787",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3713",
+   "nameEN": "Salmon Very Light",
+   "nameNL": "Zeer licht zalm",
+   "hex": "#FFE2E2",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3716",
+   "nameEN": "Dusty Rose Medium Very Light",
+   "nameNL": "Midden-zeer licht oudroze",
+   "hex": "#FFBDBD",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3721",
+   "nameEN": "Shell Pink Dark",
+   "nameNL": "Donker schelproze",
+   "hex": "#A14B51",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3722",
+   "nameEN": "Shell Pink Medium",
+   "nameNL": "Midden schelproze",
+   "hex": "#BC6C64",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3726",
+   "nameEN": "Antique Mauve Dark",
+   "nameNL": "Donker antiek mauve",
+   "hex": "#9B5B66",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3727",
+   "nameEN": "Antique Mauve Light",
+   "nameNL": "Licht antiek mauve",
+   "hex": "#DBA9B2",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3731",
+   "nameEN": "Dusty Rose Very Dark",
+   "nameNL": "Zeer donker oudroze",
+   "hex": "#DA6783",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3733",
+   "nameEN": "Dusty Rose",
+   "nameNL": "Oudroze",
+   "hex": "#E8879B",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3740",
+   "nameEN": "Antique Violet Dark",
+   "nameNL": "Donker antiekviolet",
+   "hex": "#785762",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3743",
+   "nameEN": "Antique Violet Very Light",
+   "nameNL": "Zeer licht antiekviolet",
+   "hex": "#D7CBD3",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3746",
+   "nameEN": "Blue Violet Dark",
+   "nameNL": "Donker blauwviolet",
+   "hex": "#776B98",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3747",
+   "nameEN": "Blue Violet Very Light",
+   "nameNL": "Zeer licht blauwviolet",
+   "hex": "#D3D7ED",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3750",
+   "nameEN": "Antique Blue Very Dark",
+   "nameNL": "Zeer donker antiekblauw",
+   "hex": "#384C5E",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3752",
+   "nameEN": "Antique Blue Very Light",
+   "nameNL": "Zeer licht antiekblauw",
+   "hex": "#C7D1DB",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3753",
+   "nameEN": "Antique Blue Ultra Very Light",
+   "nameNL": "Ultralicht antiekblauw",
+   "hex": "#DBE2E9",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3755",
+   "nameEN": "Baby Blue",
+   "nameNL": "Babyblauw",
+   "hex": "#93B4CE",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3756",
+   "nameEN": "Baby Blue Ultra Very Light",
+   "nameNL": "Ultralicht babyblauw",
+   "hex": "#EEFCFC",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3760",
+   "nameEN": "Wedgewood Medium",
+   "nameNL": "Midden wedgwoodblauw",
+   "hex": "#3E85A2",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3761",
+   "nameEN": "Sky Blue Light",
+   "nameNL": "Licht hemelsblauw",
+   "hex": "#ACD8E2",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3765",
+   "nameEN": "Peacock Blue Very Dark",
+   "nameNL": "Zeer donker pauwblauw",
+   "hex": "#347F8C",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3766",
+   "nameEN": "Peacock Blue Light",
+   "nameNL": "Licht pauwblauw",
+   "hex": "#99CFD9",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3768",
+   "nameEN": "Gray Green Dark",
+   "nameNL": "Donker grijsgroen",
+   "hex": "#657F7F",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3770",
+   "nameEN": "Tawny Very Light",
+   "nameNL": "Zeer licht taankleurig",
+   "hex": "#FFEEE3",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3771",
+   "nameEN": "Terra Cotta Ultra Very Light",
+   "nameNL": "Ultralicht terracotta",
+   "hex": "#F4BBA9",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3772",
+   "nameEN": "Desert Sand Very Dark",
+   "nameNL": "Zeer donker woestijnzand",
+   "hex": "#A06C50",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3773",
+   "nameEN": "Desert Sand Dark",
+   "nameNL": "Donker woestijnzand",
+   "hex": "#B67552",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3774",
+   "nameEN": "Desert Sand Very Light",
+   "nameNL": "Zeer licht woestijnzand",
+   "hex": "#F3E1D7",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3776",
+   "nameEN": "Mahogany Light",
+   "nameNL": "Licht mahonie",
+   "hex": "#CF7939",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3777",
+   "nameEN": "Terra Cotta Very Dark",
+   "nameNL": "Zeer donker terracotta",
+   "hex": "#863022",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3778",
+   "nameEN": "Terra Cotta Light",
+   "nameNL": "Licht terracotta",
+   "hex": "#D98978",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3779",
+   "nameEN": "Rosewood Ultra Very Light",
+   "nameNL": "Ultralicht rozenhout",
+   "hex": "#F8CAC8",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3781",
+   "nameEN": "Mocha Brown Dark",
+   "nameNL": "Donker mokkabruin",
+   "hex": "#6B5743",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3782",
+   "nameEN": "Mocha Brown Light",
+   "nameNL": "Licht mokkabruin",
+   "hex": "#D2BCA6",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3787",
+   "nameEN": "Brown Gray Dark",
+   "nameNL": "Donker bruingrijs",
+   "hex": "#625D50",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3790",
+   "nameEN": "Beige Gray Ultra Dark",
+   "nameNL": "Extra donker beigegrijs",
+   "hex": "#7F6A55",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3799",
+   "nameEN": "Pewter Gray Very Dark",
+   "nameNL": "Zeer donker tingrijs",
+   "hex": "#424242",
+   "colourFamily": "grey-black"
+  },
+  {
+   "id": "3801",
+   "nameEN": "Melon Very Dark",
+   "nameNL": "Zeer donker meloen",
+   "hex": "#E74967",
+   "colourFamily": "red"
+  },
+  {
+   "id": "3802",
+   "nameEN": "Antique Mauve Very Dark",
+   "nameNL": "Zeer donker antiek mauve",
+   "hex": "#714149",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3803",
+   "nameEN": "Mauve Dark",
+   "nameNL": "Donker mauve",
+   "hex": "#AB3357",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3804",
+   "nameEN": "Cyclamen Pink Dark",
+   "nameNL": "Donker cyclamenroze",
+   "hex": "#E02876",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3805",
+   "nameEN": "Cyclamen Pink",
+   "nameNL": "Cyclamenroze",
+   "hex": "#F3478B",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3806",
+   "nameEN": "Cyclamen Pink Light",
+   "nameNL": "Licht cyclamenroze",
+   "hex": "#FF8CAE",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3807",
+   "nameEN": "Cornflower Blue",
+   "nameNL": "Korenbloemblauw",
+   "hex": "#60678C",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3808",
+   "nameEN": "Turquoise Ultra Very Dark",
+   "nameNL": "Ultradonker turkoois",
+   "hex": "#366970",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3809",
+   "nameEN": "Turquoise Very Dark",
+   "nameNL": "Zeer donker turkoois",
+   "hex": "#3F7C85",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3810",
+   "nameEN": "Turquoise Dark",
+   "nameNL": "Donker turkoois",
+   "hex": "#488E9A",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3811",
+   "nameEN": "Turquoise Very Light",
+   "nameNL": "Zeer licht turkoois",
+   "hex": "#BCE3E6",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3812",
+   "nameEN": "Sea Green Very Dark",
+   "nameNL": "Zeer donker zeegroen",
+   "hex": "#2F8C84",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3813",
+   "nameEN": "Blue Green Light",
+   "nameNL": "Licht blauwgroen",
+   "hex": "#B2D4BD",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3814",
+   "nameEN": "Aquamarine",
+   "nameNL": "Aquamarijn",
+   "hex": "#508B7D",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3815",
+   "nameEN": "Celadon Green Dark",
+   "nameNL": "Donker celadongroen",
+   "hex": "#477759",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3816",
+   "nameEN": "Celadon Green",
+   "nameNL": "Celadongroen",
+   "hex": "#65A57D",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3817",
+   "nameEN": "Celadon Green Light",
+   "nameNL": "Licht celadongroen",
+   "hex": "#99C3AA",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3818",
+   "nameEN": "Emerald Green Ultra Very Dark",
+   "nameNL": "Ultradonker smaragdgroen",
+   "hex": "#115A3B",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3819",
+   "nameEN": "Moss Green Light",
+   "nameNL": "Licht mosgroen",
+   "hex": "#E0E868",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3820",
+   "nameEN": "Straw Dark",
+   "nameNL": "Donker stro",
+   "hex": "#DFB65F",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3821",
+   "nameEN": "Straw",
+   "nameNL": "Stro",
+   "hex": "#F3CE75",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3822",
+   "nameEN": "Straw Light",
+   "nameNL": "Licht stro",
+   "hex": "#F6DC98",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3823",
+   "nameEN": "Yellow Ultra Pale",
+   "nameNL": "Ultrableek geel",
+   "hex": "#FFFDE3",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3824",
+   "nameEN": "Apricot Light",
+   "nameNL": "Licht abrikoos",
+   "hex": "#FECDC2",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3825",
+   "nameEN": "Pumpkin Pale",
+   "nameNL": "Bleek pompoen",
+   "hex": "#FDBD96",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3826",
+   "nameEN": "Golden Brown",
+   "nameNL": "Goudbruin",
+   "hex": "#AD7239",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3827",
+   "nameEN": "Golden Brown Pale",
+   "nameNL": "Bleek goudbruin",
+   "hex": "#F7BB77",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3828",
+   "nameEN": "Hazelnut Brown",
+   "nameNL": "Hazelnootbruin",
+   "hex": "#B78B61",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3829",
+   "nameEN": "Old Gold Very Dark",
+   "nameNL": "Zeer donker oudgoud",
+   "hex": "#A98204",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3830",
+   "nameEN": "Terra Cotta",
+   "nameNL": "Terracotta",
+   "hex": "#B95544",
+   "colourFamily": "orange"
+  },
+  {
+   "id": "3831",
+   "nameEN": "Raspberry Dark",
+   "nameNL": "Donker framboos",
+   "hex": "#B32F48",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3832",
+   "nameEN": "Raspberry Medium",
+   "nameNL": "Midden framboos",
+   "hex": "#DB556E",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3833",
+   "nameEN": "Raspberry Light",
+   "nameNL": "Licht framboos",
+   "hex": "#EA8699",
+   "colourFamily": "pink"
+  },
+  {
+   "id": "3834",
+   "nameEN": "Grape Dark",
+   "nameNL": "Donker druif",
+   "hex": "#72375D",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3835",
+   "nameEN": "Grape Medium",
+   "nameNL": "Midden druif",
+   "hex": "#946083",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3836",
+   "nameEN": "Grape Light",
+   "nameNL": "Licht druif",
+   "hex": "#BA91AA",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3837",
+   "nameEN": "Lavender Ultra Dark",
+   "nameNL": "Extra donker lavendel",
+   "hex": "#6C3A6E",
+   "colourFamily": "purple"
+  },
+  {
+   "id": "3838",
+   "nameEN": "Lavender Blue Dark",
+   "nameNL": "Donker lavendelblauw",
+   "hex": "#5C7294",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3839",
+   "nameEN": "Lavender Blue Medium",
+   "nameNL": "Midden lavendelblauw",
+   "hex": "#7B8EAB",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3840",
+   "nameEN": "Lavender Blue Light",
+   "nameNL": "Licht lavendelblauw",
+   "hex": "#B0C0DA",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3841",
+   "nameEN": "Baby Blue Pale",
+   "nameNL": "Bleek babyblauw",
+   "hex": "#CDDFED",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3842",
+   "nameEN": "Wedgewood Very Dark",
+   "nameNL": "Zeer donker wedgwoodblauw",
+   "hex": "#32667C",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3843",
+   "nameEN": "Electric Blue",
+   "nameNL": "Elektrisch blauw",
+   "hex": "#14AAD0",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3844",
+   "nameEN": "Turquoise Bright Dark",
+   "nameNL": "Donker helder turkoois",
+   "hex": "#12AEBA",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3845",
+   "nameEN": "Turquoise Bright Medium",
+   "nameNL": "Midden helder turkoois",
+   "hex": "#04C4CA",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3846",
+   "nameEN": "Turquoise Bright Light",
+   "nameNL": "Licht helder turkoois",
+   "hex": "#06E3E6",
+   "colourFamily": "blue"
+  },
+  {
+   "id": "3847",
+   "nameEN": "Teal Green Dark",
+   "nameNL": "Donker blauwgroen (teal)",
+   "hex": "#347D75",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3848",
+   "nameEN": "Teal Green Medium",
+   "nameNL": "Midden blauwgroen (teal)",
+   "hex": "#559392",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3849",
+   "nameEN": "Teal Green Light",
+   "nameNL": "Licht blauwgroen (teal)",
+   "hex": "#52B3A4",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3850",
+   "nameEN": "Green Bright Dark",
+   "nameNL": "Donker heldergroen",
+   "hex": "#378477",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3851",
+   "nameEN": "Green Bright Light",
+   "nameNL": "Licht heldergroen",
+   "hex": "#49B3A1",
+   "colourFamily": "green"
+  },
+  {
+   "id": "3852",
+   "nameEN": "Straw Very Dark",
+   "nameNL": "Zeer donker stro",
+   "hex": "#CD9D37",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3853",
+   "nameEN": "Autumn Gold Dark",
+   "nameNL": "Donker herfstgoud",
+   "hex": "#F29746",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3854",
+   "nameEN": "Autumn Gold Medium",
+   "nameNL": "Midden herfstgoud",
+   "hex": "#F2AF68",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3855",
+   "nameEN": "Autumn Gold Light",
+   "nameNL": "Licht herfstgoud",
+   "hex": "#FAD396",
+   "colourFamily": "yellow"
+  },
+  {
+   "id": "3856",
+   "nameEN": "Mahogany Ultra Very Light",
+   "nameNL": "Ultralicht mahonie",
+   "hex": "#FFD3B5",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3857",
+   "nameEN": "Rosewood Dark",
+   "nameNL": "Donker rozenhout",
+   "hex": "#68251A",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3858",
+   "nameEN": "Rosewood Medium",
+   "nameNL": "Midden rozenhout",
+   "hex": "#964A3F",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3859",
+   "nameEN": "Rosewood Light",
+   "nameNL": "Licht rozenhout",
+   "hex": "#BA8B7C",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3860",
+   "nameEN": "Cocoa",
+   "nameNL": "Cacao",
+   "hex": "#7D5D57",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3861",
+   "nameEN": "Cocoa Light",
+   "nameNL": "Licht cacao",
+   "hex": "#A68881",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3862",
+   "nameEN": "Mocha Beige Dark",
+   "nameNL": "Donker mokkabeige",
+   "hex": "#8A6E4E",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3863",
+   "nameEN": "Mocha Beige Medium",
+   "nameNL": "Midden mokkabeige",
+   "hex": "#A4835C",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3864",
+   "nameEN": "Mocha Beige Light",
+   "nameNL": "Licht mokkabeige",
+   "hex": "#CBB69C",
+   "colourFamily": "brown"
+  },
+  {
+   "id": "3865",
+   "nameEN": "Winter White",
+   "nameNL": "Winterwit",
+   "hex": "#F9F7F1",
+   "colourFamily": "white-cream"
+  },
+  {
+   "id": "3866",
+   "nameEN": "Mocha Brown Ultra Very Light",
+   "nameNL": "Ultralicht mokkabruin",
+   "hex": "#FAF6F0",
+   "colourFamily": "brown"
+  }
+ ]
+}
